@@ -149,55 +149,31 @@ const QuickViewModal = ({ product, isOpen, onClose, onAddToCart }) => {
                   )}
                 </div>
 
-                {/* Color Variant Selection */}
+                {/* Size Variant Selection */}
                 {product?.variants && product?.variants?.length > 0 && (
                   <div className="space-y-3">
                     <h3 className="font-body font-semibold text-foreground">
-                      Color Options:
+                      Size Options:
                     </h3>
-                    <div className="flex flex-wrap gap-3">
-                      {product?.variants?.map((variant, index) => {
-                        const colorValue = variant?.color?.toLowerCase() || '';
-                        const colorMap = {
-                          'red': '#DC2626',
-                          'blue': '#2563EB',
-                          'green': '#16A34A',
-                          'yellow': '#EAB308',
-                          'pink': '#EC4899',
-                          'purple': '#9333EA',
-                          'black': '#000000',
-                          'white': '#FFFFFF',
-                          'gray': '#6B7280',
-                          'grey': '#6B7280',
-                          'orange': '#EA580C',
-                          'brown': '#92400E',
-                          'gold': '#D97706',
-                          'silver': '#94A3B8',
-                          'maroon': '#7F1D1D',
-                          'navy': '#1E3A8A',
-                          'beige': '#D4C5B9'
-                        };
-                        const bgColor = colorMap[colorValue] || variant?.color || '#D1D5DB';
-                        
-                        return (
-                          <button
-                            key={variant?.id || index}
-                            onClick={() => {
-                              setSelectedVariant(variant);
-                              // Update display image when color variant is clicked
-                              const variantImage = variant?.mainImage || product?.image || product?.imageUrl;
-                              setDisplayImage(variantImage);
-                            }}
-                            className={`w-10 h-10 rounded-full border-2 transition-all ${
-                              selectedVariant?.id === variant?.id
-                                ? 'border-royal-blue ring-2 ring-royal-blue ring-offset-1'
-                                : 'border-gray-300 hover:border-royal-blue'
-                            }`}
-                            style={{ backgroundColor: bgColor }}
-                            title={variant?.color || `Color ${index + 1}`}
-                          />
-                        );
-                      })}
+                    <div className="flex flex-wrap gap-2">
+                      {product?.variants?.map((variant, index) => (
+                        <button
+                          key={variant?.id || index}
+                          onClick={() => {
+                            setSelectedVariant(variant);
+                            const variantImage = variant?.mainImage || product?.image || product?.imageUrl;
+                            setDisplayImage(variantImage);
+                          }}
+                          className={`min-w-[2.25rem] h-9 px-3 rounded-full border text-sm font-medium transition-all flex items-center justify-center ${
+                            selectedVariant?.id === variant?.id
+                              ? 'border-royal-blue text-royal-blue bg-royal-blue/10'
+                              : 'border-gray-300 text-foreground hover:border-royal-blue'
+                          }`}
+                          title={variant?.size || `Size ${index + 1}`}
+                        >
+                          {variant?.size || '—'}
+                        </button>
+                      ))}
                     </div>
                   </div>
                 )}

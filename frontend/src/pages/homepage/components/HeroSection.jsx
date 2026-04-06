@@ -8,7 +8,7 @@ const HeroSection = () => {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % 5);
+      setCurrentSlide((prev) => (prev + 1) % 4);
     }, 5000);
     return () => clearInterval(interval);
   }, []);
@@ -18,7 +18,7 @@ const HeroSection = () => {
   const heroSlides = [
     {
       id: 1,
-      title: "Avira Udupu – Handpicked Sarees for Every Story",
+      title: "Deepus – Handpicked Sarees for Every Story",
       subtitle: "Premium Handloom Collection",
       description: "Discover our curated selection of authentic handwoven sarees crafted with generations of expertise.",
       cta1: "Shop Collections",
@@ -28,19 +28,6 @@ const HeroSection = () => {
       overlay: "from-amber-100 via-pink-200 to-rose-200",
       accentColor: "from-gold to-gold-light",
       features: ["Premium Fabrics", "Master Craftsmen", "Global Shipping"]
-    },
-    {
-      id: 2,
-      title: "Bridal Excellence",
-      subtitle: "Make Your Moment Unforgettable",
-      description: "Exquisite bridal sarees with intricate work and traditional motifs for your special day.",
-      cta1: "Bridal Collection",
-      cta2: "Book Consultation",
-      ctaLink: "/product-collection-grid?category=bridal",
-      image: "/assets/images/banner2.jpg",
-      overlay: "from-rose-200 via-pink-200 to-amber-100",
-      accentColor: "from-gold to-amber-300",
-      features: ["Custom Designs", "Expert Styling", "Lifetime Quality"]
     },
     {
       id: 3,
@@ -100,12 +87,13 @@ const HeroSection = () => {
   const currentSlide_data = heroSlides[currentSlide];
 
   return (
-    <div className="relative w-full overflow-hidden bg-blue-50">
+    <div className="relative w-full overflow-hidden bg-purple-50\">
       {/* Hero Slider Container - Responsive heights - Adjusted to fit content properly */}
-      <div className="relative w-full h-[500px] sm:h-[550px] md:h-[600px] lg:h-[650px] max-h-[700px] max-w-full">
+      {/* Hero Slider Container - Responsive heights - Adjusted for mobile visibility */}
+      <div className="relative w-full h-[220px] xs:h-[250px] sm:h-[500px] md:h-[600px] lg:h-[650px] max-w-full">
 
 
-        {/* Slides - Using plain sheets instead of images */}
+        {/* Slides */}
         {heroSlides.map((slide, index) => (
           <div
             key={slide.id}
@@ -116,49 +104,41 @@ const HeroSection = () => {
             {/* Background with gradient */}
             <div className={`absolute inset-0 w-full h-full bg-gradient-to-br ${slide.overlay}`}></div>
             
-            {/* Banner Image on Right Side */}
+            {/* Banner Image on Right Side - Fixed aspect for mobile */}
             {slide.image && (
-              <div className="absolute right-0 top-0 h-full w-[45%] md:w-1/2 lg:w-[45%]">
+              <div className="absolute right-0 top-0 h-full w-[50%] sm:w-[50%] md:w-1/2 lg:w-[45%]">
                 <img 
                   src={slide.image} 
                   alt={slide.title}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-center sm:object-top"
                 />
               </div>
             )}
             
             {/* Lighter gradient on left side for text readability */}
-            <div className="absolute inset-0 bg-gradient-to-r from-white/30 via-white/10 to-transparent sm:from-white/20 sm:via-transparent pointer-events-none"></div>
+            <div className="absolute inset-0 bg-gradient-to-r from-white/40 via-white/10 to-transparent pointer-events-none"></div>
 
-            {/* Content - Better positioned for mobile with adjusted padding */}
+            {/* Content - Better positioned for mobile */}
             <div className="relative h-full flex items-center">
-              <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="w-[50%] md:w-[45%] lg:max-w-2xl">
-                  {/* Small Tagline */}
-                  <div className="inline-block mb-4 sm:mb-6">
-                    <div className="flex items-center gap-2 px-4 py-2 bg-gold/20 backdrop-blur-lg border border-gold/40 rounded-full">
-                      <span className="w-2 h-2 bg-gold rounded-full animate-pulse"></span>
-                      <span className="text-sm font-serif font-bold text-royal-blue">PREMIUM COLLECTION</span>
-                    </div>
-                  </div>
-
-                  {/* Main Heading - Responsive text sizes - Reduced for better fit */}
-                  <div className={`space-y-1 sm:space-y-3 mb-2 sm:mb-4 ${index === currentSlide ? 'animate-fadeInUp' : ''}`}>
-                    <h1 className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-royal-blue leading-tight drop-shadow-md">
+              <div className="w-full max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
+                <div className="w-[48%] sm:w-[50%] md:w-[45%] lg:max-w-2xl">
+                  {/* Main Heading - Responsive text sizes */}
+                  <div className={`space-y-0.5 sm:space-y-3 mb-1 sm:mb-4 ${index === currentSlide ? 'animate-fadeInUp' : ''}`}>
+                    <h1 className="text-[14px] xs:text-[16px] sm:text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-royal-blue leading-tight">
                       {slide.title}
                     </h1>
-                    <p className={`text-sm sm:text-lg lg:text-xl font-serif font-semibold bg-gradient-to-r ${slide.accentColor} bg-clip-text text-transparent`}>
+                    <p className={`text-[10px] xs:text-[12px] sm:text-lg lg:text-xl font-serif font-semibold bg-gradient-to-r ${slide.accentColor} bg-clip-text text-transparent`}>
                       {slide.subtitle}
                     </p>
                   </div>
 
-                  {/* Description - Responsive - Reduced size for better fit */}
-                  <p className="text-xs sm:text-sm lg:text-base text-royal-blue font-serif leading-relaxed mb-3 sm:mb-6 drop-shadow-sm">
+                  {/* Description - Hidden on very small mobile, shown on sm+ */}
+                  <p className="hidden xs:block text-[9px] sm:text-sm lg:text-base text-royal-blue font-serif leading-tight mb-2 sm:mb-6">
                     {slide.description}
                   </p>
 
                   {/* Features - Hidden on small mobile */}
-                  <div className="hidden sm:flex flex-wrap gap-2 sm:gap-3 mb-4 sm:mb-6">
+                  <div className="hidden md:flex flex-wrap gap-2 sm:gap-3 mb-4 sm:mb-6">
                     {slide.features.map((feature, idx) => (
                       <div key={idx} className="flex items-center gap-2 px-3 py-1.5 bg-gold/20 backdrop-blur-sm border border-gold/30 rounded-lg">
                         <span className="text-gold text-xs sm:text-sm">✓</span>
@@ -167,17 +147,17 @@ const HeroSection = () => {
                     ))}
                   </div>
 
-                  {/* CTA Buttons - Responsive - Adjusted sizing */}
-                  <div className="flex flex-col sm:flex-row gap-1.5 sm:gap-3">
+                  {/* CTA Buttons - Responsive */}
+                  <div className="flex flex-row gap-1 sm:gap-3">
                     <Link to={slide.ctaLink}>
-                      <button className="w-full sm:w-auto premium-gradient text-royal-blue font-serif font-bold px-3 sm:px-6 py-1.5 sm:py-3 rounded-lg hover:shadow-premium-gold transition-all duration-300 transform hover:scale-105 flex items-center justify-center gap-1 sm:gap-2 group text-[10px] sm:text-sm">
+                      <button className="w-full sm:w-auto premium-gradient text-royal-blue font-serif font-bold px-2 sm:px-6 py-1 sm:py-3 rounded-md sm:rounded-lg hover:shadow-premium-gold transition-all duration-300 transform hover:scale-105 flex items-center justify-center gap-1 group text-[9px] sm:text-sm whitespace-nowrap">
                         {slide.cta1}
-                        <Icon name="ArrowRight" size={14} className="group-hover:translate-x-1 transition-transform" />
+                        <Icon name="ArrowRight" size={10} className="sm:size-[14px] group-hover:translate-x-1 transition-transform" />
                       </button>
                     </Link>
-                    <button className="w-full sm:w-auto border-2 border-gold/80 text-royal-blue font-serif font-bold px-3 sm:px-6 py-1.5 sm:py-3 rounded-lg hover:bg-gold/20 hover:border-gold transition-all duration-300 flex items-center justify-center gap-1 sm:gap-2 group backdrop-blur-sm text-[10px] sm:text-sm">
+                    <button className="hidden xs:flex w-full sm:w-auto border border-gold/80 text-royal-blue font-serif font-bold px-2 sm:px-6 py-1 sm:py-3 rounded-md sm:rounded-lg hover:bg-gold/20 transition-all duration-300 items-center justify-center gap-1 group backdrop-blur-sm text-[9px] sm:text-sm whitespace-nowrap">
                       {slide.cta2}
-                      <Icon name="Heart" size={14} className="group-hover:scale-110 transition-transform" />
+                      <Icon name="Heart" size={10} className="sm:size-[14px] group-hover:scale-110 transition-transform" />
                     </button>
                   </div>
                 </div>

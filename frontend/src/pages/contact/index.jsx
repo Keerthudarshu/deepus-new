@@ -36,15 +36,15 @@ const Contact = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <Helmet>
-        <title>Contact Us - AVIRA UDUPU</title>
-        <meta name="description" content="Get in touch with AVIRA UDUPU for any inquiries, support, or feedback." />
+        <title>Contact Us - Deepus</title>
+        <meta name="description" content="Get in touch with Deepus for any inquiries, support, or feedback." />
       </Helmet>
 
       <Header />
 
       <main className="flex-1 bg-gradient-to-br from-slate-50 to-white">
         {/* Page Header */}
-        <div className="bg-gradient-to-r from-primary to-blue-900 text-white py-16 px-4">
+        <div className="bg-gradient-to-r from-primary to-secondary text-white py-16 px-4">
           <div className="max-w-4xl mx-auto text-center">
             <h1 className="text-4xl md:text-5xl font-playfair font-bold mb-4">
               Contact Us
@@ -148,7 +148,7 @@ const Contact = () => {
                 
                 <button
                   type="submit"
-                  className="w-full bg-gradient-to-r from-primary to-blue-900 text-white font-semibold py-3 px-6 rounded-lg hover:from-blue-900 hover:to-primary transition-all duration-300 shadow-lg hover:shadow-xl"
+                  className="w-full bg-gradient-to-r from-primary to-secondary text-white font-semibold py-3 px-6 rounded-lg hover:from-secondary hover:to-primary transition-all duration-300 shadow-lg hover:shadow-xl"
                 >
                   Send Message
                 </button>
@@ -171,7 +171,7 @@ const Contact = () => {
                     <div>
                       <h3 className="text-lg font-semibold text-royal-blue mb-2">Office Address</h3>
                       <p className="text-royal-blue">
-                        AVIRA UDUPU<br />
+                        Deepus<br />
                         Bangalore, Karnataka<br />
                         India - 560001
                       </p>
@@ -237,16 +237,7 @@ const Contact = () => {
                   <h3 className="text-lg font-semibold text-royal-blue mb-4">Connect With Us</h3>
                   <div className="flex space-x-4">
                     <a
-                      href="https://instagram.com/aviraudupu"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-12 h-12 bg-gradient-to-r from-purple-600 to-pink-500 rounded-full flex items-center justify-center text-white hover:scale-110 transition-transform duration-300"
-                      aria-label="Instagram"
-                    >
-                      <Icon name="Instagram" size={20} />
-                    </a>
-                    <a
-                      href="https://facebook.com/aviraudupu"
+                      href="https://www.facebook.com/deepusdesignerstudio.official/"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white hover:scale-110 transition-transform duration-300"
@@ -255,22 +246,22 @@ const Contact = () => {
                       <Icon name="Facebook" size={20} />
                     </a>
                     <a
-                      href="https://twitter.com/aviraudupu"
+                      href="https://www.instagram.com/_deepus_fashion/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-12 h-12 bg-sky-500 rounded-full flex items-center justify-center text-white hover:scale-110 transition-transform duration-300"
-                      aria-label="Twitter"
+                      className="w-12 h-12 bg-gradient-to-r from-purple-600 to-pink-500 rounded-full flex items-center justify-center text-white hover:scale-110 transition-transform duration-300"
+                      aria-label="Instagram"
                     >
-                      <Icon name="Twitter" size={20} />
+                      <Icon name="Instagram" size={20} />
                     </a>
                     <a
-                      href="https://pinterest.com/aviraudupu"
+                      href="https://www.youtube.com/@Deepus_Fashion"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-12 h-12 bg-red-600 rounded-full flex items-center justify-center text-white hover:scale-110 transition-transform duration-300"
-                      aria-label="Pinterest"
+                      aria-label="YouTube"
                     >
-                      <Icon name="Pinterest" size={20} />
+                      <Icon name="Youtube" size={20} />
                     </a>
                   </div>
                 </div>

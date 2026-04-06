@@ -122,9 +122,9 @@ const ShoppingCart = () => {
   return (
     <>
       <Helmet>
-        <title>Shopping Cart - Avira Udupu | Review Your Natural Products</title>
+        <title>Shopping Cart - Deepus | Review Your Natural Products</title>
         <meta name="description" content="Review and modify your cart items. Secure checkout with natural and organic food products. Free shipping available on orders above ₹500 in Bengaluru." />
-        <meta name="keywords" content="shopping cart, natural products, organic food, checkout, free shipping, Avira Udupu" />
+        <meta name="keywords" content="shopping cart, natural products, organic food, checkout, free shipping, Deepus" />
       </Helmet>
       <div className="min-h-screen bg-background">
         <Header 

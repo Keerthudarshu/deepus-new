@@ -34,9 +34,9 @@ const CartItem = ({ item, onUpdateQuantity, onRemoveItem, onSaveForLater }) => {
               <h3 className="font-heading font-semibold text-base text-foreground truncate">
                 {item?.name}
               </h3>
-              <p className="font-body text-sm text-muted-foreground">
-                {item?.variant}
-              </p>
+                <p className="font-body text-sm text-muted-foreground">
+                  {item?.variant}{item?.variantSize && ` • Size: ${item.variantSize}`}
+                </p>
               {item?.badges && item?.badges?.length > 0 && (
                 <div className="flex flex-wrap gap-1 mt-1">
                   {item?.badges?.map((badge, index) => (

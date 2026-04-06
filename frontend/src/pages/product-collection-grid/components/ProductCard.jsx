@@ -143,55 +143,31 @@ const ProductCard = ({
           </span>
         </div>
 
-        {/* Color Label + Swatches on one line (wrap if overflow) */}
+        {/* Size Label + Options on one line (wrap if overflow) */}
         {product?.variants && product.variants.length > 0 && (
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="text-xs text-gray-600">Color:</span>
+            <span className="text-xs text-gray-600">Size:</span>
             <div className="flex gap-1.5 flex-wrap">
-            {product.variants.slice(0, 5).map((variant, index) => {
-              const colorValue = variant?.color?.toLowerCase() || '';
-              const colorMap = {
-                'red': '#DC2626',
-                'blue': '#2563EB',
-                'green': '#16A34A',
-                'yellow': '#EAB308',
-                'pink': '#EC4899',
-                'purple': '#9333EA',
-                'black': '#000000',
-                'white': '#FFFFFF',
-                'gray': '#6B7280',
-                'grey': '#6B7280',
-                'orange': '#EA580C',
-                'brown': '#92400E',
-                'gold': '#D97706',
-                'silver': '#94A3B8',
-                'maroon': '#7F1D1D',
-                'navy': '#1E3A8A',
-                'beige': '#D4C5B9'
-              };
-              const bgColor = colorMap[colorValue] || variant?.color || '#D1D5DB';
-              
-              return (
+              {product.variants.slice(0, 5).map((variant, index) => (
                 <button
                   key={variant?.id || index}
                   onClick={(e) => {
                     e.preventDefault();
                     setSelectedVariant(variant);
-                    // Update display image when color variant is clicked
                     const variantImage = variant?.mainImage || product?.image || product?.imageUrl || '/assets/images/no_image.png';
                     setDisplayImage(variantImage);
                     setIsImageLoading(true);
                   }}
-                  className={`w-6 h-6 rounded-full border-2 transition-all ${
+                  className={`min-w-[1.75rem] h-7 px-2 rounded-full border text-xs font-medium transition-all flex items-center justify-center ${
                     selectedVariant?.id === variant?.id
-                      ? 'border-royal-blue ring-2 ring-royal-blue ring-offset-1'
-                      : 'border-gray-300 hover:border-royal-blue'
+                      ? 'border-royal-blue text-royal-blue bg-royal-blue/10'
+                      : 'border-gray-300 text-gray-700 hover:border-royal-blue'
                   }`}
-                  style={{ backgroundColor: bgColor }}
-                  title={variant?.color || `Color ${index + 1}`}
-                />
-              );
-            })}
+                  title={variant?.size || `Size ${index + 1}`}
+                >
+                  {variant?.size || '—'}
+                </button>
+              ))}
             </div>
           </div>
         )}

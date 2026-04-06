@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { X, LayoutDashboard, Package, Users, ShoppingCart, Settings } from 'lucide-react';
+import { X, LayoutDashboard, Package, Users, ShoppingCart, Settings, RotateCcw, DollarSign, XCircle } from 'lucide-react';
 
 const AdminSidebar = ({ activeSection, onSectionChange, isOpen, onClose }) => {
   const menuItems = [
@@ -27,6 +27,24 @@ const AdminSidebar = ({ activeSection, onSectionChange, isOpen, onClose }) => {
       label: 'Orders',
       icon: ShoppingCart,
       description: 'Order management'
+    },
+    {
+      id: 'returns',
+      label: 'Returns & Refunds',
+      icon: RotateCcw,
+      description: 'Return requests'
+    },
+    {
+      id: 'refunds',
+      label: 'Refunds',
+      icon: DollarSign,
+      description: 'All refund transactions'
+    },
+    {
+      id: 'cancelled',
+      label: 'Cancelled Orders',
+      icon: XCircle,
+      description: 'User-cancelled orders'
     },
     {
       id: 'settings',

@@ -243,7 +243,7 @@ const PaymentForm = ({ onNext, onBack, orderTotal, paymentMethod: initialPayment
       key: orderData.key,
       amount: orderData.amount,
       currency: 'INR',
-      name: 'Avira Udupu',
+      name: 'Deepus',
       description: 'Order Payment',
       order_id: orderData.razorpay_order_id,
       handler: async (response) => {

@@ -26,8 +26,8 @@ import java.util.HashMap;
     origins = {
         "http://localhost:5173",
         "http://localhost:3000",
-        "https://avira-udupu.com",
-        "https://avira-udupu.vercel.app"
+        "https://deepus.com",
+        "https://deepus.vercel.app"
     },
     allowCredentials = "true",
     allowedHeaders = "*",
@@ -59,7 +59,7 @@ public class EmailController {
             }
 
             String htmlContent = buildOrderConfirmationHtml(orderId, customerName);
-            String subject = "Order Confirmation - Avira Udupu #" + (orderId != null ? orderId : "Pending");
+            String subject = "Order Confirmation - Deepus #" + (orderId != null ? orderId : "Pending");
             
             try {
                 sendHtmlEmail(recipientEmail, subject, htmlContent);
@@ -152,14 +152,14 @@ public class EmailController {
         html.append("      <div class=\"info-section\">\n");
         html.append("        <h3>Customer Support</h3>\n");
         html.append("        <div class=\"info-row\"><span class=\"info-label\">Need Help?</span><span class=\"info-value\">Contact us anytime</span></div>\n");
-        html.append("        <div class=\"info-row\"><span class=\"info-label\">Email:</span><span class=\"info-value\">support@avira-udupu.com</span></div>\n");
+        html.append("        <div class=\"info-row\"><span class=\"info-label\">Email:</span><span class=\"info-value\">support@deepus.com</span></div>\n");
         html.append("        <div class=\"info-row\"><span class=\"info-label\">Phone:</span><span class=\"info-value\">+91 9845651468</span></div>\n");
         html.append("      </div>\n");
-        html.append("      <center><a href=\"https://avira-udupu.com/user-account-dashboard?section=orders\" class=\"cta-button\">Track Your Order</a></center>\n");
-        html.append("      <p style=\"margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee; color: #666; font-size: 14px;\">Thank you for choosing Avira Udupu. We appreciate your business!</p>\n");
+        html.append("      <center><a href=\"https://deepus.com/user-account-dashboard?section=orders\" class=\"cta-button\">Track Your Order</a></center>\n");
+        html.append("      <p style=\"margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee; color: #666; font-size: 14px;\">Thank you for choosing Deepus. We appreciate your business!</p>\n");
         html.append("    </div>\n");
         html.append("    <div class=\"footer\">\n");
-        html.append("      <p style=\"margin: 0 0 10px 0;\"><strong>Avira Udupu</strong> - Traditional & Organic Products</p>\n");
+        html.append("      <p style=\"margin: 0 0 10px 0;\"><strong>Deepus</strong> - Traditional & Organic Products</p>\n");
         html.append("      <p style=\"margin: 0;\">&copy; 2025 All rights reserved. | <a href=\"#\" style=\"color: #666;\">Privacy Policy</a> | <a href=\"#\" style=\"color: #666;\">Terms &amp; Conditions</a></p>\n");
         html.append("    </div>\n");
         html.append("  </div>\n");
@@ -193,7 +193,7 @@ public class EmailController {
             }
 
             Map<String, Object> payload = new HashMap<>();
-            payload.put("from", "Avira Udupu <no-reply@avira-udupu.com>");
+            payload.put("from", "Deepus <no-reply@deepus.com>");
             payload.put("to", new String[]{to});
             payload.put("subject", subject);
             payload.put("html", htmlContent);

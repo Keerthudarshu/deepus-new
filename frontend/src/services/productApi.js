@@ -4,11 +4,12 @@ import cache from './simpleCache';
 const productApi = {
   async getAll(params = {}) {
     try {
-      const { forceRefresh, ...query } = params;
-      const cacheKey = `products:${JSON.stringify(query)}`;
+      const { forceRefresh, isPublic, ...query } = params;
+      const cacheKey = `products:${isPublic ? 'public' : 'admin'}:${JSON.stringify(query)}`;
       const fetchProducts = async () => {
-  console.log('ProductAPI: Fetching all products with params:', query);
-  const res = await import('./api').then(m => m.getWithRetry('/admin/products', { params: query }));
+        console.log(`ProductAPI: Fetching ${isPublic ? 'public' : 'all'} products with params:`, query);
+        const endpoint = isPublic ? '/products' : '/admin/products';
+        const res = await import('./api').then(m => m.getWithRetry(endpoint, { params: query }));
         console.log('ProductAPI: Successfully fetched products:', res.data?.length || 0);
         return res.data;
       };
@@ -46,11 +47,12 @@ const productApi = {
         throw new Error('Product ID is required');
       }
 
-      const { forceRefresh = false } = options;
-      const cacheKey = `product:${productId}`;
+      const { forceRefresh = false, isPublic = false } = options;
+      const cacheKey = `product:${isPublic ? 'public' : 'admin'}:${productId}`;
       const fetchProduct = async () => {
-  console.log('ProductAPI: Fetching product by ID:', productId);
-  const res = await import('./api').then(m => m.getWithRetry(`/admin/products/${productId}`));
+        console.log(`ProductAPI: Fetching ${isPublic ? 'public' : 'product'} by ID:`, productId);
+        const endpoint = isPublic ? `/products/${productId}` : `/admin/products/${productId}`;
+        const res = await import('./api').then(m => m.getWithRetry(endpoint));
         console.log('ProductAPI: Successfully fetched product:', res.data?.name || res.data?.id);
         return res.data;
       };

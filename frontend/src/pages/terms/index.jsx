@@ -7,15 +7,15 @@ const Terms = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <Helmet>
-        <title>Terms of Use - AVIRA UDUPU</title>
-        <meta name="description" content="Read the terms and conditions governing the use of AVIRA UDUPU website and services." />
+        <title>Terms of Use - Deepus</title>
+        <meta name="description" content="Read the terms and conditions governing the use of Deepus website and services." />
       </Helmet>
 
       <Header />
 
       <main className="flex-1 bg-gradient-to-br from-slate-50 to-white">
         {/* Page Header */}
-        <div className="bg-gradient-to-r from-primary to-blue-900 text-white py-16 px-4">
+        <div className="bg-gradient-to-r from-primary to-secondary text-white py-16 px-4">
           <div className="max-w-4xl mx-auto text-center">
             <h1 className="text-4xl md:text-5xl font-playfair font-bold mb-4">
               Terms of Use
@@ -30,7 +30,7 @@ const Terms = () => {
         <div className="max-w-4xl mx-auto px-4 py-16">
           <div className="prose prose-lg max-w-none">
             <p className="text-royal-blue mb-6">
-              Welcome to AVIRA UDUPU. These Terms of Use govern your access to and use of our website, 
+              Welcome to Deepus. These Terms of Use govern your access to and use of our website, 
               products, and services. By accessing or using our website, you agree to be bound by these Terms.
             </p>
 
@@ -51,7 +51,7 @@ const Terms = () => {
               </h2>
               <p className="text-royal-blue mb-4">
                 All content on this website, including text, graphics, logos, images, and software, is the 
-                property of AVIRA UDUPU or its licensors and is protected by copyright and other intellectual 
+                property of Deepus or its licensors and is protected by copyright and other intellectual 
                 property laws. You may not reproduce, distribute, or create derivative works without our express 
                 written permission.
               </p>
@@ -84,7 +84,7 @@ const Terms = () => {
                 5. Limitation of Liability
               </h2>
               <p className="text-royal-blue mb-4">
-                AVIRA UDUPU shall not be liable for any indirect, incidental, special, consequential, or 
+                Deepus shall not be liable for any indirect, incidental, special, consequential, or 
                 punitive damages, including without limitation, loss of profits, data, use, goodwill, or 
                 other intangible losses, resulting from your access to or use of or inability to access or 
                 use the service.
@@ -123,14 +123,14 @@ const Terms = () => {
               <div className="text-royal-blue">
                 <p><strong>Email:</strong> care@aviraudupu.com</p>
                 <p><strong>Phone:</strong> +91 9674373838</p>
-                <p><strong>Address:</strong> AVIRA UDUPU, Bangalore, Karnataka, India</p>
+                <p><strong>Address:</strong> Deepus, Bangalore, Karnataka, India</p>
               </div>
             </div>
           </div>
         </div>
 
         {/* Contact CTA */}
-        <div className="bg-gradient-to-r from-primary to-blue-900 text-white py-12 px-4">
+        <div className="bg-gradient-to-r from-primary to-secondary text-white py-12 px-4">
           <div className="max-w-4xl mx-auto text-center">
             <h3 className="text-2xl font-playfair font-bold mb-4">
               Questions About Our Terms?

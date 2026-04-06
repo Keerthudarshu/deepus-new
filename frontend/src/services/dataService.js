@@ -68,7 +68,7 @@ const saveOrdersToStorage = () => {
 
 // Settings data
 const settings = {
-  siteName: "Avira Udupu",
+  siteName: "Deepus",
   currency: "INR",
   shippingFee: 50,
   freeShippingThreshold: 500,

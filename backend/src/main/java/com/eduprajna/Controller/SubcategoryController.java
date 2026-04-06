@@ -5,7 +5,6 @@ import java.util.List;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.eduprajna.entity.Subcategory;
@@ -21,11 +20,8 @@ public class SubcategoryController {
         this.subcategoryRepository = subcategoryRepository;
     }
 
-    @GetMapping("")
-    public List<Subcategory> getSubcategories(@RequestParam(required = false) Long categoryId) {
-        if (categoryId != null) {
-            return subcategoryRepository.findByCategoryId(categoryId);
-        }
+    @GetMapping
+    public List<Subcategory> getAllSubcategories() {
         return subcategoryRepository.findAll();
     }
 }

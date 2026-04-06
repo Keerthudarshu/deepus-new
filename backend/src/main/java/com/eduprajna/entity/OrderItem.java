@@ -30,8 +30,15 @@ public class OrderItem {
     @Column(name = "variant_id")
     private Long variantId; // Track which variant was ordered
 
+
     @Column(name = "variant_name", length = 100)
     private String variantName; // e.g., "Red", "200ml", etc.
+
+    @Column(name = "size", length = 50)
+    private String size; // e.g., "M", "L", "XL", etc.
+
+    public String getSize() { return size; }
+    public void setSize(String size) { this.size = size; }
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }

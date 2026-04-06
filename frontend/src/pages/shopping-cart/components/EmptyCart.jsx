@@ -91,7 +91,7 @@ const EmptyCart = () => {
           Your cart is empty
         </h2>
         <p className="font-body text-muted-foreground max-w-md mx-auto">
-          Discover the Avira Udupu Collection and find the saree that suits every occasion.
+          Discover the DEEPU'S COLLECTION and find the saree that suits every occasion.
         </p>
       </div>
       {/* Quick Actions */}
@@ -110,7 +110,7 @@ const EmptyCart = () => {
       {/* Saree Collections */}
       <div className="mb-12">
         <h3 className="font-heading font-semibold text-xl text-foreground mb-2">
-          Avira Udupu Collection
+          DEEPU'S COLLECTION
         </h3>
         <p className="font-body text-muted-foreground mb-6">Explore our handpicked saree collections</p>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">

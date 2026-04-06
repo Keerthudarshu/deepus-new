@@ -103,6 +103,7 @@ export const CartProvider = ({ children }) => {
                 quantity: ci.quantity,
                 variant: ci.variantName || ci.variantColor || 'Default',
                 variantColor: ci.variantColor,
+                variantSize: ci.variantSize,
                 weightValue: ci.weightValue,
                 weightUnit: ci.weightUnit,
               };
@@ -202,6 +203,7 @@ export const CartProvider = ({ children }) => {
           variant: sanitizedProduct.variant,
           variantImage: sanitizedProduct.image,
           variantColor: sanitizedProduct.color || sanitizedProduct.variantColor,
+          variantSize: sanitizedProduct.variantSize,
           weightValue: sanitizedProduct.weightValue,
           weightUnit: sanitizedProduct.weightUnit,
           price: sanitizedProduct.price,
@@ -222,6 +224,7 @@ export const CartProvider = ({ children }) => {
                     price: sanitizedProduct.price, // Use variant price from payload
                     originalPrice: sanitizedProduct.originalPrice || apiResponse.originalPrice || apiResponse.price,
                     image: sanitizedProduct.image || resolveImageUrl(apiResponse.imageUrl || item.image), // Use variant image from payload
+                    variantSize: sanitizedProduct.variantSize,
                   }
                 : item
             );
@@ -240,6 +243,7 @@ export const CartProvider = ({ children }) => {
                 originalPrice: sanitizedProduct.originalPrice || apiResponse.originalPrice || apiResponse.price,
                 quantity: sanitizedProduct.quantity, // Use requested quantity, not accumulated quantity
                 variant: sanitizedProduct.variant || 'Default',
+                variantSize: sanitizedProduct.variantSize,
                 category: sanitizedProduct.category,
                 brand: sanitizedProduct.brand,
               },
@@ -298,6 +302,7 @@ export const CartProvider = ({ children }) => {
           variantId: targetItem.variantId,
           variant: targetItem.variant,
           variantColor: targetItem.variantColor,
+          variantSize: targetItem.variantSize,
           quantity: newQuantity,
         });
       } catch {}

@@ -22,6 +22,14 @@ public class OrderDTO {
     private String deliveryOption;
     private String paymentMethod;
     private String status;
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss.SSSXXX")
+    private OffsetDateTime statusUpdatedAt;
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss.SSSXXX")
+    private OffsetDateTime deliveredAt;
+    private Boolean returnRejected;
+    private Long replacementOrderId;
+    private String refundStatus;
+    private Double refundAmount;
     private Double subtotal;
     private Double shippingFee;
     private Double total;
@@ -42,6 +50,12 @@ public class OrderDTO {
         this.deliveryOption = order.getDeliveryOption();
         this.paymentMethod = order.getPaymentMethod();
         this.status = order.getStatus();
+        this.statusUpdatedAt = order.getStatusUpdatedAt();
+        this.deliveredAt = order.getDeliveredAt();
+        this.returnRejected = order.getReturnRejected();
+        this.replacementOrderId = order.getReplacementOrderId();
+        this.refundStatus = order.getRefundStatus();
+        this.refundAmount = order.getRefundAmount();
         this.subtotal = order.getSubtotal();
         this.shippingFee = order.getShippingFee();
         this.total = order.getTotal();
@@ -82,6 +96,22 @@ public class OrderDTO {
     
     public String getStatus() { return status; }
     public void setStatus(String status) { this.status = status; }
+    public OffsetDateTime getStatusUpdatedAt() { return statusUpdatedAt; }
+    public void setStatusUpdatedAt(OffsetDateTime statusUpdatedAt) { this.statusUpdatedAt = statusUpdatedAt; }
+    public OffsetDateTime getDeliveredAt() { return deliveredAt; }
+    public void setDeliveredAt(OffsetDateTime deliveredAt) { this.deliveredAt = deliveredAt; }
+    
+    public Boolean getReturnRejected() { return returnRejected; }
+    public void setReturnRejected(Boolean returnRejected) { this.returnRejected = returnRejected; }
+    
+    public Long getReplacementOrderId() { return replacementOrderId; }
+    public void setReplacementOrderId(Long replacementOrderId) { this.replacementOrderId = replacementOrderId; }
+    
+    public String getRefundStatus() { return refundStatus; }
+    public void setRefundStatus(String refundStatus) { this.refundStatus = refundStatus; }
+    
+    public Double getRefundAmount() { return refundAmount; }
+    public void setRefundAmount(Double refundAmount) { this.refundAmount = refundAmount; }
     
     public Double getSubtotal() { return subtotal; }
     public void setSubtotal(Double subtotal) { this.subtotal = subtotal; }

@@ -13,7 +13,7 @@ const StoreVisit = () => {
   const stores = [
     {
       id: 1,
-      name: 'AVIRA UDUPU Flagship Store',
+      name: 'Deepus Flagship Store',
       address: '123 MG Road, Bangalore, Karnataka 560001',
       phone: '+91 96743 73838',
       hours: '10:00 AM - 9:00 PM (Mon-Sun)',
@@ -22,7 +22,7 @@ const StoreVisit = () => {
     },
     {
       id: 2,
-      name: 'AVIRA UDUPU Premium Outlet',
+      name: 'Deepus Premium Outlet',
       address: '456 Brigade Road, Bangalore, Karnataka 560025',
       phone: '+91 96743 73839',
       hours: '11:00 AM - 8:00 PM (Mon-Sat)',
@@ -31,7 +31,7 @@ const StoreVisit = () => {
     },
     {
       id: 3,
-      name: 'AVIRA UDUPU Experience Center',
+      name: 'Deepus Experience Center',
       address: '789 Koramangala, Bangalore, Karnataka 560034',
       phone: '+91 96743 73840',
       hours: '10:00 AM - 10:00 PM (Mon-Sun)',
@@ -55,21 +55,21 @@ const StoreVisit = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <Helmet>
-        <title>Store Visit - AVIRA UDUPU</title>
-        <meta name="description" content="Schedule a visit to our flagship stores and experience our premium saree collections in person." />
+        <title>Store Visit - Deepus</title>
+        <meta name="description" content="Schedule a visit to our flagship stores and experience our Premium Kidswear Collections in person." />
       </Helmet>
 
       <Header />
 
       <main className="flex-1 bg-gradient-to-br from-slate-50 to-white">
         {/* Page Header */}
-        <div className="bg-gradient-to-r from-primary to-blue-900 text-white py-16 px-4">
+        <div className="bg-gradient-to-r from-primary to-secondary text-white py-16 px-4">
           <div className="max-w-4xl mx-auto text-center">
             <h1 className="text-4xl md:text-5xl font-playfair font-bold mb-4">
               Store Visit
             </h1>
             <p className="text-lg text-blue-100">
-              Experience our premium saree collections in person at our flagship stores
+              Experience our Premium Kidswear Collections in person at our flagship stores
             </p>
           </div>
         </div>
@@ -161,7 +161,7 @@ const StoreVisit = () => {
                         <label className="block text-sm font-medium text-royal-blue mb-1">
                           Selected Store
                         </label>
-                        <div className="p-3 bg-blue-50 rounded-lg">
+                        <div className="p-3 bg-purple-50 rounded-lg">
                           <p className="font-medium text-royal-blue">{selectedStore.name}</p>
                         </div>
                       </div>
@@ -201,7 +201,7 @@ const StoreVisit = () => {
                         disabled={!visitDate || !visitTime}
                         className={`w-full py-3 px-4 rounded-lg font-semibold transition-all duration-300 ${
                           visitDate && visitTime
-                            ? 'bg-gradient-to-r from-primary to-blue-900 text-white shadow-lg hover:from-blue-900 hover:to-primary'
+                            ? 'bg-gradient-to-r from-primary to-secondary text-white shadow-lg hover:from-secondary hover:to-primary'
                             : 'bg-gray-200 text-gray-500 cursor-not-allowed'
                         }`}
                       >
@@ -271,7 +271,7 @@ const StoreVisit = () => {
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <button
                   onClick={() => setIsScheduled(false)}
-                  className="px-6 py-3 bg-gradient-to-r from-primary to-blue-900 text-white font-semibold rounded-lg hover:from-blue-900 hover:to-primary transition-all duration-300"
+                  className="px-6 py-3 bg-gradient-to-r from-primary to-secondary text-white font-semibold rounded-lg hover:from-secondary hover:to-primary transition-all duration-300"
                 >
                   Schedule Another Visit
                 </button>
@@ -287,7 +287,7 @@ const StoreVisit = () => {
         </div>
 
         {/* Store Features */}
-        <div className="bg-gradient-to-br from-blue-50 to-white py-16 px-4">
+        <div className="bg-gradient-to-br from-purple-50 to-white py-16 px-4">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-12">
               <h2 className="text-3xl font-playfair font-bold text-primary mb-4">

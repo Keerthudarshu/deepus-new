@@ -46,7 +46,7 @@ const ProductInfo = ({ product, onAddToCart, onAddToWishlist, isInWishlist, onVa
     
     console.log('ProductInfo - Selected Variant:', {
       id: selectedVariant?.id,
-      color: selectedVariant?.color,
+      size: selectedVariant?.size,
       price: selectedVariant?.price,
       mainImage: selectedVariant?.mainImage,
       stock: selectedVariant?.stock
@@ -60,8 +60,8 @@ const ProductInfo = ({ product, onAddToCart, onAddToWishlist, isInWishlist, onVa
       price: parseFloat(selectedVariant?.price ?? product?.variants?.[0]?.price ?? 0) || 0,
       originalPrice: parseFloat(selectedVariant?.originalPrice ?? product?.variants?.[0]?.originalPrice ?? selectedVariant?.price ?? product?.variants?.[0]?.price ?? 0) || 0,
       image: selectedVariant?.mainImage || product?.images?.[0] || product?.imageUrl || product?.image,
-      variant: selectedVariant?.color || selectedVariant?.weight || 'Default',
-      color: selectedVariant?.color,
+      variant: selectedVariant?.size || selectedVariant?.weight || 'Default',
+      color: undefined,
       stockQuantity: availableStock,
       variantId: selectedVariant?.id,
       quantity: quantity
@@ -133,54 +133,31 @@ const ProductInfo = ({ product, onAddToCart, onAddToWishlist, isInWishlist, onVa
           </p>
         )}
       </div>
-      {/* Color Variant Selection */}
+      {/* Size Variant Selection */}
       {product?.variants && product?.variants?.length > 0 && (
         <div className="space-y-3">
           <label className="font-body font-semibold text-foreground">
-            Select Color:
+            Select Size:
           </label>
-          <div className="flex flex-wrap gap-3">
-            {product?.variants?.map((variant, index) => {
-              const colorValue = variant?.color?.toLowerCase() || '';
-              const colorMap = {
-                'red': '#DC2626',
-                'blue': '#2563EB',
-                'green': '#16A34A',
-                'yellow': '#EAB308',
-                'pink': '#EC4899',
-                'purple': '#9333EA',
-                'black': '#000000',
-                'white': '#FFFFFF',
-                'gray': '#6B7280',
-                'grey': '#6B7280',
-                'orange': '#EA580C',
-                'brown': '#92400E',
-                'gold': '#D97706',
-                'silver': '#94A3B8',
-                'maroon': '#7F1D1D',
-                'navy': '#1E3A8A',
-                'beige': '#D4C5B9'
-              };
-              const bgColor = colorMap[colorValue] || variant?.color || '#D1D5DB';
-              
-              return (
-                <button
-                  key={variant?.id || index}
-                  onClick={() => handleVariantChange(variant)}
-                  className={`w-12 h-12 rounded-full border-2 transition-all ${
-                    selectedVariant?.id === variant?.id
-                      ? 'border-royal-blue ring-2 ring-royal-blue ring-offset-2'
-                      : 'border-gray-300 hover:border-royal-blue'
-                  }`}
-                  style={{ backgroundColor: bgColor }}
-                  title={variant?.color || `Color ${index + 1}`}
-                />
-              );
-            })}
+          <div className="flex flex-wrap gap-2">
+            {product?.variants?.map((variant, index) => (
+              <button
+                key={variant?.id || index}
+                onClick={() => handleVariantChange(variant)}
+                className={`min-w-[2.5rem] h-10 px-3 rounded-full border text-sm font-medium transition-all flex items-center justify-center ${
+                  selectedVariant?.id === variant?.id
+                    ? 'border-royal-blue text-royal-blue bg-royal-blue/10'
+                    : 'border-gray-300 text-foreground hover:border-royal-blue'
+                }`}
+                title={variant?.size || `Size ${index + 1}`}
+              >
+                {variant?.size || '—'}
+              </button>
+            ))}
           </div>
-          {selectedVariant?.color && (
+          {selectedVariant?.size && (
             <p className="text-sm text-muted-foreground">
-              Selected: <span className="font-medium text-foreground">{selectedVariant.color}</span>
+              Selected: <span className="font-medium text-foreground">{selectedVariant.size}</span>
             </p>
           )}
         </div>

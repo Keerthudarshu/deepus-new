@@ -46,7 +46,7 @@ public class EmailService {
             // Use the authenticated Gmail sender to avoid SPF/DMARC rejections
             message.setFrom("keerthudarshu06@gmail.com");
             message.setTo(recipientEmail);
-            message.setSubject("Avira Udupu - Password Reset Request");
+            message.setSubject("Deepus - Password Reset Request");
             
             String emailBody = buildPasswordResetEmailBody(username, resetLink, recipientEmail);
             message.setText(emailBody);
@@ -81,7 +81,7 @@ public class EmailService {
                "- Email: " + email + "\n\n" +
                "If you did not request a password reset, please ignore this email.\n\n" +
                "Best regards,\n" +
-               "Avira Udupu Support Team";
+               "Deepus Support Team";
     }
     
     /**
@@ -98,7 +98,7 @@ public class EmailService {
             // Use the authenticated Gmail sender to avoid SPF/DMARC rejections
             message.setFrom("keerthudarshu06@gmail.com");
             message.setTo(recipientEmail);
-            message.setSubject("Avira Udupu - Your Account Credentials");
+            message.setSubject("Deepus - Your Account Credentials");
             
             String emailBody = "Hello " + username + ",\n\n" +
                              "Here are your account credentials:\n\n" +
@@ -107,7 +107,7 @@ public class EmailService {
                              "Password: " + password + "\n\n" +
                              "Please keep these credentials secure and change your password after first login.\n\n" +
                              "Best regards,\n" +
-                             "Avira Udupu Support Team";
+                             "Deepus Support Team";
             
             message.setText(emailBody);
             if (!sendWithFallback(message)) {
@@ -130,7 +130,7 @@ public class EmailService {
             SimpleMailMessage message = new SimpleMailMessage();
             message.setFrom("keerthudarshu06@gmail.com");
             message.setTo(recipientEmail);
-            message.setSubject("Avira Udupu - Order Confirmation #" + orderId);
+            message.setSubject("Deepus - Order Confirmation #" + orderId);
             
             String emailBody = "Dear " + customerName + ",\n\n" +
                              "Thank you for your order! We're excited to confirm that we've received your order.\n\n" +
@@ -139,9 +139,9 @@ public class EmailService {
                              "Order Total: ₹" + orderTotal + "\n\n" +
                              "We'll send you another email when your order has been shipped.\n\n" +
                              "You can track your order status anytime by logging into your account.\n\n" +
-                             "Thank you for shopping with Avira Udupu!\n\n" +
+                             "Thank you for shopping with Deepus!\n\n" +
                              "Best regards,\n" +
-                             "Avira Udupu Team";
+                             "Deepus Team";
             
             message.setText(emailBody);
             if (!sendWithFallback(message)) {
@@ -165,7 +165,7 @@ public class EmailService {
             SimpleMailMessage message = new SimpleMailMessage();
             message.setFrom("keerthudarshu06@gmail.com");
             message.setTo(recipientEmail);
-            message.setSubject("Avira Udupu - Order Status Update #" + orderId);
+            message.setSubject("Deepus - Order Status Update #" + orderId);
             
             String statusMessage = getStatusMessage(status);
             
@@ -175,9 +175,9 @@ public class EmailService {
                              "New Status: " + status + "\n\n" +
                              statusMessage + "\n\n" +
                              "You can track your order status anytime by logging into your account.\n\n" +
-                             "Thank you for shopping with Avira Udupu!\n\n" +
+                             "Thank you for shopping with Deepus!\n\n" +
                              "Best regards,\n" +
-                             "Avira Udupu Team";
+                             "Deepus Team";
             
             message.setText(emailBody);
             if (!sendWithFallback(message)) {
@@ -201,13 +201,13 @@ public class EmailService {
             SimpleMailMessage message = new SimpleMailMessage();
             message.setFrom("keerthudarshu06@gmail.com");
             message.setTo(recipientEmail);
-            message.setSubject("Avira Udupu - Test Email");
+            message.setSubject("Deepus - Test Email");
             
-            String emailBody = "This is a test email from Avira Udupu.\n\n" +
+            String emailBody = "This is a test email from Deepus.\n\n" +
                              "If you're receiving this, your email configuration is working correctly!\n\n" +
                              "Gmail SMTP is properly configured and emails are being sent successfully.\n\n" +
                              "Best regards,\n" +
-                             "Avira Udupu Team";
+                             "Deepus Team";
             
             message.setText(emailBody);
             if (!sendWithFallback(message)) {
@@ -268,5 +268,41 @@ public class EmailService {
             case "CANCELLED" -> "Your order has been cancelled. If you have any questions, please contact our support team.";
             default -> "Your order status has been updated to: " + status;
         };
+    }
+
+    /**
+     * Send order cancellation email
+     */
+    public boolean sendOrderCancellationEmail(String recipientEmail, String customerName, String orderId, String reason) {
+        try {
+            SimpleMailMessage message = new SimpleMailMessage();
+            message.setFrom("keerthudarshu06@gmail.com");
+            message.setTo(recipientEmail);
+            message.setSubject("Deepus - Order Cancellation Confirmation #" + orderId);
+            
+            String emailBody = "Dear " + customerName + ",\n\n" +
+                             "Your order has been cancelled successfully.\n\n" +
+                             "Order Details:\n" +
+                             "Order ID: #" + orderId + "\n" +
+                             "Cancellation Reason: " + (reason != null && !reason.isEmpty() ? reason : "User requested cancellation") + "\n\n" +
+                             "Refund Status:\n" +
+                             "If your order was paid through online payment, a refund will be processed to your original payment method within 5-7 business days.\n\n" +
+                             "For any questions or concerns regarding this cancellation or refund, please contact our support team.\n\n" +
+                             "Thank you for your understanding.\n\n" +
+                             "Best regards,\n" +
+                             "Deepus Team";
+            
+            message.setText(emailBody);
+            if (!sendWithFallback(message)) {
+                throw new MailSendException("Primary and fallback SMTP send failed");
+            }
+            logger.info("Order cancellation email sent successfully to: {} for order: {}", recipientEmail, orderId);
+            return true;
+            
+        } catch (Exception e) {
+            logger.error("Failed to send order cancellation email to: {}. Error: {} | Cause: {}", 
+                recipientEmail, e.getMessage(), e.getCause() != null ? e.getCause().getMessage() : "No cause", e);
+            return false;
+        }
     }
 }

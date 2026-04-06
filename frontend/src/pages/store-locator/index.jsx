@@ -16,7 +16,7 @@ const StoreLocator = () => {
   const stores = [
     {
       id: 1,
-      name: 'AVIRA UDUPU Flagship Store',
+      name: 'Deepus Flagship Store',
       address: '123 MG Road, Bangalore, Karnataka 560001',
       phone: '+91 96743 73838',
       hours: '10:00 AM - 9:00 PM (Mon-Sun)',
@@ -26,7 +26,7 @@ const StoreLocator = () => {
     },
     {
       id: 2,
-      name: 'AVIRA UDUPU Premium Outlet',
+      name: 'Deepus Premium Outlet',
       address: '456 Brigade Road, Bangalore, Karnataka 560025',
       phone: '+91 96743 73839',
       hours: '11:00 AM - 8:00 PM (Mon-Sat)',
@@ -36,7 +36,7 @@ const StoreLocator = () => {
     },
     {
       id: 3,
-      name: 'AVIRA UDUPU Experience Center',
+      name: 'Deepus Experience Center',
       address: '789 Koramangala, Bangalore, Karnataka 560034',
       phone: '+91 96743 73840',
       hours: '10:00 AM - 10:00 PM (Mon-Sun)',
@@ -46,7 +46,7 @@ const StoreLocator = () => {
     },
     {
       id: 4,
-      name: 'AVIRA UDUPU Mumbai Store',
+      name: 'Deepus Mumbai Store',
       address: '101 Nariman Point, Mumbai, Maharashtra 400021',
       phone: '+91 96743 73841',
       hours: '10:00 AM - 9:00 PM (Mon-Sun)',
@@ -56,7 +56,7 @@ const StoreLocator = () => {
     },
     {
       id: 5,
-      name: 'AVIRA UDUPU Delhi Store',
+      name: 'Deepus Delhi Store',
       address: '202 Connaught Place, New Delhi, Delhi 110001',
       phone: '+91 96743 73842',
       hours: '10:00 AM - 9:00 PM (Mon-Sun)',
@@ -66,7 +66,7 @@ const StoreLocator = () => {
     },
     {
       id: 6,
-      name: 'AVIRA UDUPU Chennai Store',
+      name: 'Deepus Chennai Store',
       address: '303 T Nagar, Chennai, Tamil Nadu 600017',
       phone: '+91 96743 73843',
       hours: '10:00 AM - 9:00 PM (Mon-Sun)',
@@ -86,21 +86,21 @@ const StoreLocator = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <Helmet>
-        <title>Store Locator - AVIRA UDUPU</title>
-        <meta name="description" content="Find the nearest AVIRA UDUPU store and get directions to experience our premium saree collections." />
+        <title>Store Locator - Deepus</title>
+        <meta name="description" content="Find the nearest Deepus store and get directions to experience our Premium Kidswear Collections." />
       </Helmet>
 
       <Header />
 
       <main className="flex-1 bg-gradient-to-br from-slate-50 to-white">
         {/* Page Header */}
-        <div className="bg-gradient-to-r from-primary to-blue-900 text-white py-16 px-4">
+        <div className="bg-gradient-to-r from-primary to-secondary text-white py-16 px-4\">
           <div className="max-w-4xl mx-auto text-center">
             <h1 className="text-4xl md:text-5xl font-playfair font-bold mb-4">
               Store Locator
             </h1>
             <p className="text-lg text-blue-100">
-              Find the nearest AVIRA UDUPU store and experience our premium saree collections
+              Find the nearest Deepus store and experience our Premium Kidswear Collections
             </p>
           </div>
         </div>
@@ -179,7 +179,7 @@ const StoreLocator = () => {
                     </div>
                     
                     <div className="flex gap-2">
-                      <button className="flex-1 px-3 py-2 bg-primary text-white text-sm rounded-lg hover:bg-blue-900 transition-colors">
+                      <button className="flex-1 px-3 py-2 bg-primary text-white text-sm rounded-lg hover:bg-secondary transition-colors">
                         Get Directions
                       </button>
                       <button className="px-3 py-2 border border-primary text-primary text-sm rounded-lg hover:bg-primary/10 transition-colors">
@@ -234,7 +234,7 @@ const StoreLocator = () => {
                     </div>
                   </div>
                   
-                  <div className="mt-6 p-4 bg-blue-50 rounded-lg">
+                  <div className="mt-6 p-4 bg-purple-50 rounded-lg">
                     <p className="text-sm text-blue-800">
                       <Icon name="Info" size={16} className="inline mr-1" />
                       Some stores may have special holiday hours. Please call ahead to confirm.
@@ -247,7 +247,7 @@ const StoreLocator = () => {
         </div>
 
         {/* Call to Action */}
-        <div className="bg-gradient-to-r from-primary to-blue-900 text-white py-16 px-4">
+        <div className="bg-gradient-to-r from-primary to-secondary text-white py-16 px-4\">
           <div className="max-w-4xl mx-auto text-center">
             <h2 className="text-3xl font-playfair font-bold mb-4">
               Can't Find a Store Near You?

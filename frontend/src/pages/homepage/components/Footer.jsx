@@ -39,8 +39,8 @@ const Footer = () => {
           <div className="lg:col-span-1 fade-in-up">
             <div className="flex items-center justify-center mb-6">
               <img 
-                src="/assets/images/logo.jpeg" 
-                alt="AVIRA UDUPU Logo" 
+                src="/assets/images/logo.png" 
+                alt="Deepus Logo" 
                 className="w-24 h-24 object-contain hover-lift transition-transform duration-300"
               />
             </div>
@@ -95,7 +95,7 @@ const Footer = () => {
               </li>
               <li>
                 <Link to="/product-collection-grid?category=trending" className="text-gold/80 hover:text-gold transition-colors duration-300 font-serif hover-gold">
-                  🔥 Trending Sarees
+                  🔥 OCCATIONAL COLLECTION
                 </Link>
               </li>
             </ul>
@@ -191,7 +191,7 @@ const Footer = () => {
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             <div className="text-center md:text-left">
               <p className="text-blue-200 font-serif text-sm">
-                © 2024 Avira Udupu. All rights reserved.
+                © 2024 Deepus. All rights reserved.
               </p>
             </div>
             

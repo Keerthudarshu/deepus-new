@@ -7,15 +7,15 @@ const Privacy = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <Helmet>
-        <title>Privacy Policy - AVIRA UDUPU</title>
-        <meta name="description" content="Learn how AVIRA UDUPU collects, uses, and protects your personal information." />
+        <title>Privacy Policy - Deepus</title>
+        <meta name="description" content="Learn how Deepus collects, uses, and protects your personal information." />
       </Helmet>
 
       <Header />
 
       <main className="flex-1 bg-gradient-to-br from-slate-50 to-white">
         {/* Page Header */}
-        <div className="bg-gradient-to-r from-primary to-blue-900 text-white py-16 px-4">
+        <div className="bg-gradient-to-r from-primary to-secondary text-white py-16 px-4">
           <div className="max-w-4xl mx-auto text-center">
             <h1 className="text-4xl md:text-5xl font-playfair font-bold mb-4">
               Privacy Policy
@@ -30,7 +30,7 @@ const Privacy = () => {
         <div className="max-w-4xl mx-auto px-4 py-16">
           <div className="prose prose-lg max-w-none">
             <p className="text-royal-blue mb-6">
-              AVIRA UDUPU is committed to protecting your privacy. This Privacy Policy explains how we collect, 
+              Deepus is committed to protecting your privacy. This Privacy Policy explains how we collect, 
               use, disclose, and safeguard your information when you visit our website or make a purchase.
             </p>
 
@@ -150,14 +150,14 @@ const Privacy = () => {
               <div className="text-royal-blue">
                 <p><strong>Email:</strong> care@aviraudupu.com</p>
                 <p><strong>Phone:</strong> +91 9674373838</p>
-                <p><strong>Address:</strong> AVIRA UDUPU, Bangalore, Karnataka, India</p>
+                <p><strong>Address:</strong> Deepus, Bangalore, Karnataka, India</p>
               </div>
             </div>
           </div>
         </div>
 
         {/* Contact CTA */}
-        <div className="bg-gradient-to-r from-primary to-blue-900 text-white py-12 px-4">
+        <div className="bg-gradient-to-r from-primary to-secondary text-white py-12 px-4">
           <div className="max-w-4xl mx-auto text-center">
             <h3 className="text-2xl font-playfair font-bold mb-4">
               Questions About Your Privacy?

@@ -1,6 +1,6 @@
   import React, { useState, useEffect } from 'react';
 import apiClient from '../../../services/api';
-import { X, Plus, Trash2 } from 'lucide-react';
+import { X, Plus, Trash2, ChevronDown } from 'lucide-react';
 import dataService from '../../../services/dataService';
 import { Button } from '../../../components/ui/Button';
 import { Input } from '../../../components/ui/Input';
@@ -11,331 +11,219 @@ const ProductForm = ({ product, onSave, onCancel }) => {
     description: '',
     category: '',
     subcategory: '',
-    fabric: '',
+    fabric: [],
+    gender: '',
     inStock: true
   });
   
-  // Color variants array - each has price, originalPrice, color, stock, and 4 images
+  // Color variants array - each has price, originalPrice, color, size, stock
   const [colorVariants, setColorVariants] = useState([
     {
       id: Date.now(),
       price: '',
       originalPrice: '',
       color: '',
-      stockQuantity: '',
-      mainImage: null,
-      subImage1: null,
-      subImage2: null,
-      subImage3: null,
-      existingMainImage: '',
-      existingSubImage1: '',
-      existingSubImage2: '',
-      existingSubImage3: ''
+      size: '',
+      stockQuantity: ''
     }
   ]);
   
   const [categories, setCategories] = useState([]);
   const [subcategories, setSubcategories] = useState([]);
   const [fabrics, setFabrics] = useState([]);
-  const [fabricSearch, setFabricSearch] = useState('');
+  const [fabricDropdownOpen, setFabricDropdownOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [productImages, setProductImages] = useState({
+    mainImage: null,
+    subImage1: null,
+    subImage2: null,
+    subImage3: null
+  });
+  
+  const [existingImages, setExistingImages] = useState({
+    mainImage: null,
+    subImage1: null,
+    subImage2: null,
+    subImage3: null
+  });
 
-  const resolveImageUrl = (candidate) => {
-    if (!candidate) {
-      return '';
+  // Close fabric dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = () => {
+      if (fabricDropdownOpen) {
+        setFabricDropdownOpen(false);
+      }
+    };
+    
+    if (fabricDropdownOpen) {
+      document.addEventListener('click', handleClickOutside);
     }
     
-    // If it's already a full URL, return as-is
-    if (candidate.startsWith('http://') || candidate.startsWith('https://') || candidate.startsWith('data:')) {
-      return candidate;
+    return () => {
+      document.removeEventListener('click', handleClickOutside);
+    };
+  }, [fabricDropdownOpen]);
+
+  // Prefill form when editing an existing product
+  useEffect(() => {
+    if (!product) return;
+
+    const toArray = (val) => {
+      if (!val) return [];
+      if (Array.isArray(val)) return val;
+      return String(val)
+        .split(',')
+        .map(s => s.trim())
+        .filter(Boolean);
+    };
+    
+    // Helper to resolve image URLs
+    const resolveImageUrl = (imagePath) => {
+      if (!imagePath) return null;
+      if (imagePath.startsWith('http://') || imagePath.startsWith('https://')) return imagePath;
+      
+      // Extract filename if it's a full path
+      let filename = imagePath;
+      if (imagePath.includes('\\') || imagePath.includes('/')) {
+        const parts = imagePath.split(/[\\\/]/);
+        filename = parts[parts.length - 1];
+      }
+      
+      const base = apiClient?.defaults?.baseURL || '';
+      return `${base}/admin/products/images/${filename}`;
+    };
+
+    setFormData({
+      name: product.name || '',
+      description: product.description || '',
+      category: product.category || '',
+      subcategory: product.subcategory || '',
+      fabric: toArray(product.fabric),
+      gender: product.gender || '',
+      inStock: product.inStock !== false
+    });
+    
+    // Set existing images
+    setExistingImages({
+      mainImage: resolveImageUrl(product.mainImage || product.imageUrl || product.image),
+      subImage1: resolveImageUrl(product.subImage1),
+      subImage2: resolveImageUrl(product.subImage2),
+      subImage3: resolveImageUrl(product.subImage3)
+    });
+
+    if (Array.isArray(product.variants) && product.variants.length > 0) {
+      setColorVariants(
+        product.variants.map(v => ({
+          id: v.id || Date.now() + Math.random(),
+          price: v.price ?? '',
+          originalPrice: v.originalPrice ?? '',
+          color: v.color ?? '',
+          size: v.size ?? '',
+          stockQuantity: v.stockQuantity ?? v.stock ?? ''
+        }))
+      );
     }
-    
-    // Backend serves uploads at http://localhost:8080/uploads/filename
-    // Database stores paths as /uploads/filename
-    const baseURL = 'http://localhost:8080';
-    
-    // If it starts with /uploads, just prepend baseURL
-    if (candidate.startsWith('/uploads')) {
-      return `${baseURL}${candidate}`;
+  }, [product]);
+
+  // Fetch metadata (categories, subcategories, and fabrics) when gender changes
+  useEffect(() => {
+    if (!formData.gender) {
+      setCategories([]);
+      setSubcategories([]);
+      setFabrics([]);
+      return;
     }
-    
-    // If it's just a filename, prepend /uploads/
-    if (!candidate.startsWith('/')) {
-      return `${baseURL}/uploads/${candidate}`;
+
+    async function fetchMetadata() {
+      try {
+        const res = await apiClient.get(`/admin/products/metadata?gender=${formData.gender}`);
+        const { categories: cats = [], subcategories: subs = [], fabrics: fabs = [] } = res.data || {};
+        
+        // Convert strings to objects with id and name for consistency
+        const catObjects = cats.map((name, idx) => ({ id: idx, name }));
+        const subObjects = subs.map((name, idx) => ({ id: idx, name }));
+        const fabObjects = fabs.map((name, idx) => ({ id: idx, name }));
+        
+        setCategories(catObjects);
+        setSubcategories(subObjects);
+        setFabrics(fabObjects);
+      } catch (err) {
+        console.warn('Failed to fetch metadata:', err);
+        setCategories([]);
+        setSubcategories([]);
+        setFabrics([]);
+      }
     }
+
+    fetchMetadata();
+  }, [formData.gender]);
+
+  const handleChange = (e) => {
+    const { name, value, type, checked } = e.target;
     
-    // Fallback: treat as relative path from root
-    return `${baseURL}${candidate}`;
+    // If gender changes, clear category and fabric selections
+    if (name === 'gender') {
+      setFormData(prev => ({
+        ...prev,
+        gender: value,
+        category: '',
+        fabric: []
+      }));
+    } else {
+      setFormData(prev => ({
+        ...prev,
+        [name]: type === 'checkbox' ? checked : value
+      }));
+    }
   };
 
-  useEffect(() => {
-    if (product && typeof product === 'object') {
-      console.log('ProductForm: Loading product details', {
-        productId: product.id,
-        name: product.name,
-        hasVariants: !!product.variants,
-        variantsCount: product.variants?.length || 0,
-        variantsData: product.variants
-      });
+  // Handle fabric checkbox toggle
+  const handleFabricToggle = (fabricName) => {
+    setFormData(prev => ({
+      ...prev,
+      fabric: prev.fabric.includes(fabricName)
+        ? prev.fabric.filter(f => f !== fabricName)
+        : [...prev.fabric, fabricName]
+    }));
+  };
 
-      setFormData({
-        name: product.name || '',
-        description: product.description || '',
-        category: product.category ? (product.category.id || product.category) : '',
-        subcategory: product.subcategory || '',
-        fabric: product.fabric || '',
-        inStock: typeof product.inStock === 'boolean' ? product.inStock : true
-      });
-      
-      // Load existing variants or create from product-level data
-      if (product.variants && product.variants.length > 0) {
-        console.log('ProductForm: Loading variants from product.variants array');
-        setColorVariants(product.variants.map((v, idx) => {
-          const resolvedImages = {
-            mainImage: resolveImageUrl(v.mainImage || ''),
-            subImage1: resolveImageUrl(v.subImage1 || ''),
-            subImage2: resolveImageUrl(v.subImage2 || ''),
-            subImage3: resolveImageUrl(v.subImage3 || '')
-          };
-          console.log(`ProductForm: Mapping variant ${idx} (${v.color}):`, {
-            id: v.id,
-            color: v.color,
-            price: v.price,
-            originalPrice: v.originalPrice,
-            stockQuantity: v.stockQuantity,
-            rawImages: {
-              mainImage: v.mainImage,
-              subImage1: v.subImage1,
-              subImage2: v.subImage2,
-              subImage3: v.subImage3
-            },
-            resolvedImages
-          });
-          return {
-            id: v.id || Date.now() + Math.random(),
-            price: v.price ? v.price.toString() : '',
-            originalPrice: v.originalPrice ? v.originalPrice.toString() : '',
-            color: v.color || '',
-            stockQuantity: v.stockQuantity ? v.stockQuantity.toString() : '',
-            mainImage: null,
-            subImage1: null,
-            subImage2: null,
-            subImage3: null,
-            existingMainImage: resolvedImages.mainImage,
-            existingSubImage1: resolvedImages.subImage1,
-            existingSubImage2: resolvedImages.subImage2,
-            existingSubImage3: resolvedImages.subImage3
-          };
-        }));
-      } else {
-        // Fallback: create variant from product-level data
-        console.log('ProductForm: Creating variant from product-level data (no variants array)');
-        setColorVariants([{
-          id: Date.now(),
-          price: product.price ? product.price.toString() : '',
-          originalPrice: product.originalPrice ? product.originalPrice.toString() : '',
-          color: product.color || '',
-          stockQuantity: product.stockQuantity ? product.stockQuantity.toString() : '',
-          mainImage: null,
-          subImage1: null,
-          subImage2: null,
-          subImage3: null,
-          existingMainImage: resolveImageUrl(product.mainImage || product.imageUrl || ''),
-          existingSubImage1: resolveImageUrl(product.subImage1 || ''),
-          existingSubImage2: resolveImageUrl(product.subImage2 || ''),
-          existingSubImage3: resolveImageUrl(product.subImage3 || '')
-        }]);
-      }
-    } else {
-      console.log('ProductForm: Resetting form for new product');
-      setFormData({
-        name: '',
-        description: '',
-        category: '',
-        subcategory: '',
-        fabric: '',
-        ingredients: '',
-        benefits: '',
-        inStock: true
-      });
-      setColorVariants([{
+  // Product images handler
+  const handleProductImageChange = (e, key) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      setProductImages(prev => ({ ...prev, [key]: file }));
+    }
+  };
+
+  // Variant helpers
+  const addColorVariant = () => {
+    setColorVariants(prev => ([
+      ...prev,
+      {
         id: Date.now(),
         price: '',
         originalPrice: '',
         color: '',
-        stockQuantity: '',
-        mainImage: null,
-        subImage1: null,
-        subImage2: null,
-        subImage3: null,
-        existingMainImage: '',
-        existingSubImage1: '',
-        existingSubImage2: '',
-        existingSubImage3: ''
-      }]);
-    }
-  }, [product]);
-
-  // Compress image before upload
-  const compressImage = (file, maxWidth = 800, maxHeight = 600, quality = 0.8) => {
-    return new Promise((resolve) => {
-      const canvas = document.createElement('canvas');
-      const ctx = canvas.getContext('2d');
-      const img = new Image();
-      
-      img.onload = () => {
-        // Calculate new dimensions
-        let { width, height } = img;
-        if (width > maxWidth) {
-          height = (height * maxWidth) / width;
-          width = maxWidth;
-        }
-        if (height > maxHeight) {
-          width = (width * maxHeight) / height;
-          height = maxHeight;
-        }
-        
-        canvas.width = width;
-        canvas.height = height;
-        
-        // Draw and compress
-        ctx.drawImage(img, 0, 0, width, height);
-        canvas.toBlob(resolve, 'image/jpeg', quality);
-      };
-      
-      img.src = URL.createObjectURL(file);
-    });
-  };
-
-  // Handle image file selection for specific variant
-  const handleImageUpload = async (e, variantId, imageType) => {
-    const file = e.target.files[0];
-    if (file) {
-      try {
-        // Check file size (limit to 5MB before compression)
-        if (file.size > 5 * 1024 * 1024) {
-          setError('Image file is too large. Please select an image smaller than 5MB.');
-          return;
-        }
-        
-        // Compress image if it's larger than 500KB
-        let processedFile = file;
-        if (file.size > 500 * 1024) {
-          console.log('Compressing image from', (file.size / 1024).toFixed(2), 'KB');
-          const compressedFile = await compressImage(file);
-          processedFile = new File([compressedFile], file.name, {
-            type: 'image/jpeg',
-            lastModified: Date.now(),
-          });
-          console.log('Compressed to', (processedFile.size / 1024).toFixed(2), 'KB');
-        }
-
-        // Update the specific variant's image
-        setColorVariants(prev => prev.map(variant => 
-          variant.id === variantId 
-            ? { ...variant, [imageType]: processedFile }
-            : variant
-        ));
-      } catch (error) {
-        console.error('Error processing image:', error);
-        setError('Error processing image. Please try again.');
+        size: '',
+        stockQuantity: ''
       }
-    }
+    ]));
   };
 
-  // Add a new color variant
-  const addColorVariant = () => {
-    setColorVariants(prev => [...prev, {
-      id: Date.now(),
-      price: '',
-      originalPrice: '',
-      color: '',
-      stockQuantity: '',
-      mainImage: null,
-      subImage1: null,
-      subImage2: null,
-      subImage3: null,
-      existingMainImage: '',
-      existingSubImage1: '',
-      existingSubImage2: '',
-      existingSubImage3: ''
-    }]);
-  };
-
-  // Remove a color variant
   const removeColorVariant = (variantId) => {
     if (colorVariants.length > 1) {
       setColorVariants(prev => prev.filter(v => v.id !== variantId));
     } else {
       setError('At least one color variant is required');
-      setTimeout(() => setError(''), 3000);
+      setTimeout(() => setError(''), 2500);
     }
   };
 
-  // Update variant field
   const updateVariantField = (variantId, field, value) => {
-    setColorVariants(prev => prev.map(variant =>
-      variant.id === variantId
-        ? { ...variant, [field]: value }
-        : variant
-    ));
-  };
-
-  useEffect(() => {
-    // Fetch categories from backend
-    async function fetchCategories() {
-      try {
-        const res = await dataService.getCategories();
-        setCategories(res.data || res); // support both axios/fetch or mock
-      } catch (err) {
-        setError('Failed to load categories');
-      }
-    }
-    // Fetch fabrics from backend
-    async function fetchFabrics() {
-      try {
-        const res = await apiClient.get('/fabrics');
-        setFabrics(res.data || []);
-      } catch (err) {
-        console.warn('Failed to load fabrics:', err);
-        setFabrics([]);
-      }
-    }
-    fetchCategories();
-    fetchFabrics();
-  }, []);
-
-  // Fetch subcategories when category changes
-  useEffect(() => {
-    if (formData.category) {
-      fetchSubcategoriesByCategory(formData.category);
-    } else {
-      setSubcategories([]);
-    }
-  }, [formData.category]);
-
-  const fetchSubcategoriesByCategory = async (categoryId) => {
-    try {
-      const res = await apiClient.get(`/subcategories?categoryId=${categoryId}`);
-      setSubcategories(res.data || []);
-    } catch (err) {
-      console.warn('Failed to load subcategories:', err);
-      setSubcategories([]);
-    }
-  };
-
-  // Filter fabrics based on search
-  const filteredFabrics = fabrics.filter(fabric =>
-    fabric.name.toLowerCase().includes(fabricSearch.toLowerCase())
-  );
-
-  const handleChange = (e) => {
-    const { name, value, type, checked } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: type === 'checkbox' ? checked : value
-    }));
+    setColorVariants(prev => prev.map(v => (
+      v.id === variantId ? { ...v, [field]: value } : v
+    )));
   };
 
   const handleSubmit = async (e) => {
@@ -343,8 +231,9 @@ const ProductForm = ({ product, onSave, onCancel }) => {
     setLoading(true);
     setError('');
 
+
     // Validate required product fields
-    if (!formData.name || !formData.description || !formData.category || !formData.fabric) {
+    if (!formData.name || !formData.description || !formData.category || !formData.fabric || formData.fabric.length === 0) {
       setError('Please fill all required product fields');
       setLoading(false);
       return;
@@ -358,16 +247,12 @@ const ProductForm = ({ product, onSave, onCancel }) => {
         setLoading(false);
         return;
       }
-      if (!product && !variant.mainImage && !variant.existingMainImage) {
-        setError(`Please upload at least the main image for color variant ${i + 1}`);
-        setLoading(false);
-        return;
-      }
     }
 
     try {
       const productData = {
         ...formData,
+        fabric: Array.isArray(formData.fabric) ? formData.fabric.join(', ') : formData.fabric,
         category: formData.category,
         inStock: !!formData.inStock
       };
@@ -375,6 +260,11 @@ const ProductForm = ({ product, onSave, onCancel }) => {
       // Create FormData for multipart upload
       const form = new FormData();
       form.append('product', new Blob([JSON.stringify(productData)], { type: 'application/json' }));
+      // Append product-level images if selected
+      if (productImages.mainImage) form.append('mainImage', productImages.mainImage);
+      if (productImages.subImage1) form.append('subImage1', productImages.subImage1);
+      if (productImages.subImage2) form.append('subImage2', productImages.subImage2);
+      if (productImages.subImage3) form.append('subImage3', productImages.subImage3);
       
       // Collect all variants then append once as JSON array
       const variantsPayload = [];
@@ -383,14 +273,10 @@ const ProductForm = ({ product, onSave, onCancel }) => {
           price: parseFloat(variant.price),
           originalPrice: parseFloat(variant.originalPrice),
           color: variant.color,
+          size: variant.size,
           stockQuantity: parseInt(variant.stockQuantity)
         };
         variantsPayload.push(variantData);
-
-        if (variant.mainImage) form.append(`variant_${index}_mainImage`, variant.mainImage);
-        if (variant.subImage1) form.append(`variant_${index}_subImage1`, variant.subImage1);
-        if (variant.subImage2) form.append(`variant_${index}_subImage2`, variant.subImage2);
-        if (variant.subImage3) form.append(`variant_${index}_subImage3`, variant.subImage3);
       });
       form.append('variants', new Blob([JSON.stringify(variantsPayload)], { type: 'application/json' }));
 
@@ -405,15 +291,19 @@ const ProductForm = ({ product, onSave, onCancel }) => {
     } catch (err) {
       console.error('Error saving product:', err);
       
-      // Handle specific error types
+      // Extract and display backend error message if available
+      const backendMessage = err.response?.data?.message || err.message;
       if (err.message?.includes('413') || err.message?.includes('Content Too Large') || err.message?.includes('MaxUploadSizeExceededException')) {
         setError('Image file is too large. Please select a smaller image or try compressing it further.');
       } else if (err.message?.includes('Network Error') || err.message?.includes('ERR_NETWORK')) {
         setError('Network connection error. Please check your connection and try again.');
+      } else if (err.response?.status === 400) {
+        // Display backend validation error clearly
+        setError(`Validation Error: ${backendMessage}`);
       } else if (err.message?.includes('500')) {
         setError('Server error. Please try again later or contact support.');
       } else {
-        setError(err.message || 'Failed to save product. Please try again.');
+        setError(backendMessage || 'Failed to save product. Please try again.');
       }
     } finally {
       setLoading(false);
@@ -452,47 +342,110 @@ const ProductForm = ({ product, onSave, onCancel }) => {
 
             <div>
               <label className="block text-sm font-medium text-foreground mb-1">
+                Gender *
+              </label>
+              <select
+                name="gender"
+                value={formData.gender}
+                onChange={handleChange}
+                required
+                className="w-full h-10 px-3 rounded-md border border-border bg-background text-foreground"
+              >
+                <option value="">Select Gender</option>
+                <option value="BOY">Boy</option>
+                <option value="GIRL">Girl</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-foreground mb-1">
                 Fabric *
               </label>
               <div className="relative">
-                <Input
-                  value={fabricSearch}
-                  onChange={(e) => setFabricSearch(e.target.value)}
-                  placeholder="Search fabrics..."
-                  className="w-full"
-                />
-                {fabricSearch && filteredFabrics.length > 0 && (
-                  <div className="absolute top-full mt-1 w-full bg-white border border-gray-300 rounded-md shadow-lg z-10 max-h-48 overflow-y-auto">
-                    {filteredFabrics.map((fabric) => (
-                      <div
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setFabricDropdownOpen(!fabricDropdownOpen);
+                  }}
+                  disabled={fabrics.length === 0 || !formData.gender}
+                  className="w-full h-10 px-3 rounded-md border border-border bg-background text-foreground flex items-center justify-between disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  <span className="text-sm">
+                    {!formData.gender 
+                      ? 'Select gender first'
+                      : formData.fabric.length === 0 
+                        ? (fabrics.length === 0 ? 'Loading fabrics...' : 'Select fabrics')
+                        : `${formData.fabric.length} selected`}
+                  </span>
+                  <ChevronDown size={16} />
+                </button>
+                
+                {fabricDropdownOpen && fabrics.length > 0 && (
+                  <div 
+                    onClick={(e) => e.stopPropagation()}
+                    className="absolute top-full mt-1 w-full bg-white border border-gray-300 rounded-md shadow-lg z-10 max-h-60 overflow-y-auto"
+                  >
+                    {fabrics.map((fabric) => (
+                      <label
                         key={fabric.id}
-                        onClick={() => {
-                          setFormData({ ...formData, fabric: fabric.name });
-                          setFabricSearch('');
-                        }}
-                        className="px-3 py-2 hover:bg-gray-100 cursor-pointer"
+                        className="flex items-center px-3 py-2 hover:bg-gray-100 cursor-pointer"
                       >
-                        {fabric.name}
-                      </div>
+                        <input
+                          type="checkbox"
+                          checked={formData.fabric.includes(fabric.name)}
+                          onChange={() => handleFabricToggle(fabric.name)}
+                          className="mr-2 h-4 w-4"
+                        />
+                        <span className="text-sm">{fabric.name}</span>
+                      </label>
                     ))}
                   </div>
                 )}
               </div>
-              {formData.fabric && (
-                <div className="mt-2 text-sm text-gray-600">
-                  Selected: <span className="font-medium">{formData.fabric}</span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setFormData({ ...formData, fabric: '' });
-                      setFabricSearch('');
-                    }}
-                    className="ml-2 text-red-500 hover:underline"
-                  >
-                    Clear
-                  </button>
+              {formData.fabric.length > 0 && (
+                <div className="mt-2 text-sm text-gray-600 flex flex-wrap gap-1">
+                  {formData.fabric.map((fab, idx) => (
+                    <span key={idx} className="inline-flex items-center bg-blue-100 text-blue-800 px-2 py-1 rounded">
+                      {fab}
+                      <button
+                        type="button"
+                        onClick={() => handleFabricToggle(fab)}
+                        className="ml-1 text-blue-600 hover:text-blue-800"
+                      >
+                        <X size={14} />
+                      </button>
+                    </span>
+                  ))}
                 </div>
               )}
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-foreground mb-1">
+                Subcategory *
+              </label>
+              <select
+                name="subcategory"
+                value={formData.subcategory}
+                onChange={handleChange}
+                required
+                className="w-full h-10 px-3 rounded-md border border-border bg-background text-foreground"
+                disabled={subcategories.length === 0 || !formData.gender}
+              >
+                <option value="">
+                  {!formData.gender
+                    ? 'Select gender first'
+                    : subcategories.length === 0
+                      ? 'Loading subcategories...'
+                      : 'Select Subcategory'}
+                </option>
+                {subcategories.map((subcat) => (
+                  <option key={subcat.id} value={subcat.name}>{subcat.name}</option>
+                ))}
+              </select>
             </div>
           </div>
 
@@ -508,40 +461,149 @@ const ProductForm = ({ product, onSave, onCancel }) => {
                 onChange={handleChange}
                 required
                 className="w-full h-10 px-3 rounded-md border border-border bg-background text-foreground"
-                disabled={categories.length === 0}
+                disabled={categories.length === 0 || !formData.gender}
               >
-                <option value="">{categories.length === 0 ? 'Loading categories...' : 'Select Category'}</option>
+                <option value="">
+                  {!formData.gender 
+                    ? 'Select gender first' 
+                    : categories.length === 0 
+                      ? 'Loading categories...' 
+                      : 'Select Category'}
+                </option>
                 {categories.map((category) => (
-                  <option key={category.id} value={category.id}>{category.name}</option>
+                  <option key={category.id} value={category.name}>{category.name}</option>
                 ))}
               </select>
             </div>
+          </div>
 
-            <div>
-              <label className="block text-sm font-medium text-foreground mb-1">
-                Subcategory {subcategories.length > 0 ? '*' : ''}
-              </label>
-              {subcategories.length > 0 ? (
-                <select
-                  name="subcategory"
-                  value={formData.subcategory}
-                  onChange={handleChange}
-                  required={subcategories.length > 0}
-                  className="w-full h-10 px-3 rounded-md border border-border bg-background text-foreground"
-                >
-                  <option value="">Select Subcategory</option>
-                  {subcategories.map((subcat) => (
-                    <option key={subcat.id} value={subcat.id}>{subcat.name}</option>
-                  ))}
-                </select>
-              ) : (
-                <Input
-                  name="subcategory"
-                  value={formData.subcategory}
-                  onChange={handleChange}
-                  placeholder="Enter subcategory (no predefined ones available)"
+          {/* Product Images */}
+          <div className="border-t border-border pt-6 mt-6">
+            <h3 className="text-lg font-semibold text-foreground mb-4">Product Images</h3>
+            <div className="space-y-4">
+              <div>
+                <label className="block text-sm font-medium text-foreground mb-1">
+                  Main Image {product ? '' : '*'}
+                </label>
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={(e) => handleProductImageChange(e, 'mainImage')}
+                  className="w-full px-2 py-1.5 border border-border rounded-md bg-background text-foreground text-sm file:mr-2 file:py-1 file:px-2 file:rounded-md file:border-0 file:bg-primary file:text-primary-foreground hover:file:bg-primary/90"
                 />
-              )}
+                {productImages.mainImage ? (
+                  <div className="mt-2">
+                    <p className="text-xs text-muted-foreground mb-1">New image preview:</p>
+                    <img
+                      src={URL.createObjectURL(productImages.mainImage)}
+                      alt="Main Preview"
+                      className="w-24 h-24 object-cover rounded-md border"
+                    />
+                  </div>
+                ) : existingImages.mainImage ? (
+                  <div className="mt-2">
+                    <p className="text-xs text-muted-foreground mb-1">Current image:</p>
+                    <img
+                      src={existingImages.mainImage}
+                      alt="Current Main"
+                      className="w-24 h-24 object-cover rounded-md border"
+                      onError={(e) => {
+                        e.target.src = '/assets/images/no_image.png';
+                      }}
+                    />
+                  </div>
+                ) : null}
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div>
+                  <label className="block text-sm font-medium text-foreground mb-1">Sub Image 1</label>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={(e) => handleProductImageChange(e, 'subImage1')}
+                    className="w-full px-2 py-1 border border-border rounded-md bg-background text-foreground text-sm file:mr-1 file:py-0.5 file:px-2 file:rounded-md file:border-0 file:bg-primary file:text-primary-foreground hover:file:bg-primary/90"
+                  />
+                  {productImages.subImage1 ? (
+                    <div className="mt-2">
+                      <p className="text-xs text-muted-foreground mb-1">New:</p>
+                      <img
+                        src={URL.createObjectURL(productImages.subImage1)}
+                        alt="Sub 1 Preview"
+                        className="w-20 h-20 object-cover rounded-md border"
+                      />
+                    </div>
+                  ) : existingImages.subImage1 ? (
+                    <div className="mt-2">
+                      <p className="text-xs text-muted-foreground mb-1">Current:</p>
+                      <img
+                        src={existingImages.subImage1}
+                        alt="Current Sub 1"
+                        className="w-20 h-20 object-cover rounded-md border"
+                        onError={(e) => { e.target.style.display = 'none'; }}
+                      />
+                    </div>
+                  ) : null}
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-foreground mb-1">Sub Image 2</label>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={(e) => handleProductImageChange(e, 'subImage2')}
+                    className="w-full px-2 py-1 border border-border rounded-md bg-background text-foreground text-sm file:mr-1 file:py-0.5 file:px-2 file:rounded-md file:border-0 file:bg-primary file:text-primary-foreground hover:file:bg-primary/90"
+                  />
+                  {productImages.subImage2 ? (
+                    <div className="mt-2">
+                      <p className="text-xs text-muted-foreground mb-1">New:</p>
+                      <img
+                        src={URL.createObjectURL(productImages.subImage2)}
+                        alt="Sub 2 Preview"
+                        className="w-20 h-20 object-cover rounded-md border"
+                      />
+                    </div>
+                  ) : existingImages.subImage2 ? (
+                    <div className="mt-2">
+                      <p className="text-xs text-muted-foreground mb-1">Current:</p>
+                      <img
+                        src={existingImages.subImage2}
+                        alt="Current Sub 2"
+                        className="w-20 h-20 object-cover rounded-md border"
+                        onError={(e) => { e.target.style.display = 'none'; }}
+                      />
+                    </div>
+                  ) : null}
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-foreground mb-1">Sub Image 3</label>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={(e) => handleProductImageChange(e, 'subImage3')}
+                    className="w-full px-2 py-1 border border-border rounded-md bg-background text-foreground text-sm file:mr-1 file:py-0.5 file:px-2 file:rounded-md file:border-0 file:bg-primary file:text-primary-foreground hover:file:bg-primary/90"
+                  />
+                  {productImages.subImage3 ? (
+                    <div className="mt-2">
+                      <p className="text-xs text-muted-foreground mb-1">New:</p>
+                      <img
+                        src={URL.createObjectURL(productImages.subImage3)}
+                        alt="Sub 3 Preview"
+                        className="w-20 h-20 object-cover rounded-md border"
+                      />
+                    </div>
+                  ) : existingImages.subImage3 ? (
+                    <div className="mt-2">
+                      <p className="text-xs text-muted-foreground mb-1">Current:</p>
+                      <img
+                        src={existingImages.subImage3}
+                        alt="Current Sub 3"
+                        className="w-20 h-20 object-cover rounded-md border"
+                        onError={(e) => { e.target.style.display = 'none'; }}
+                      />
+                    </div>
+                  ) : null}
+                </div>
+              </div>
             </div>
           </div>
 
@@ -576,8 +638,8 @@ const ProductForm = ({ product, onSave, onCancel }) => {
                   )}
                 </div>
 
-                {/* Variant Fields: Price, Original Price, Color, Stock */}
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+                {/* Variant Fields: Price, Original Price, Color, Size, Stock */}
+                <div className="grid grid-cols-1 md:grid-cols-5 gap-4 mb-4">
                   <div>
                     <label className="block text-sm font-medium text-foreground mb-1">
                       Price *
@@ -620,6 +682,18 @@ const ProductForm = ({ product, onSave, onCancel }) => {
 
                   <div>
                     <label className="block text-sm font-medium text-foreground mb-1">
+                      Size *
+                    </label>
+                    <Input
+                      value={variant.size}
+                      onChange={(e) => updateVariantField(variant.id, 'size', e.target.value)}
+                      required
+                      placeholder="e.g., S, M, L"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium text-foreground mb-1">
                       Stock *
                     </label>
                     <Input
@@ -632,148 +706,7 @@ const ProductForm = ({ product, onSave, onCancel }) => {
                   </div>
                 </div>
 
-                {/* Variant Images */}
-                <div className="space-y-3">
-                  <h5 className="text-sm font-semibold text-foreground">Images for {variant.color || 'this variant'}</h5>
-                  
-                  {/* Main Image */}
-                  <div>
-                    <label className="block text-xs font-medium text-foreground mb-1">
-                      Main Image *
-                    </label>
-                    <input
-                      type="file"
-                      accept="image/*"
-                      onChange={(e) => handleImageUpload(e, variant.id, 'mainImage')}
-                      className="w-full px-2 py-1.5 border border-border rounded-md bg-background text-foreground text-xs file:mr-2 file:py-1 file:px-2 file:rounded-md file:border-0 file:bg-primary file:text-primary-foreground hover:file:bg-primary/90"
-                    />
-                    {variant.mainImage && (
-                      <div className="mt-2">
-                        <img
-                          src={URL.createObjectURL(variant.mainImage)}
-                          alt="Main"
-                          className="w-20 h-20 object-cover rounded-md border"
-                          onError={(e) => { e.currentTarget.src = '/assets/images/no_image.png'; }}
-                        />
-                      </div>
-                    )}
-                    {!variant.mainImage && variant.existingMainImage && (
-                      <div className="mt-2">
-                        <img
-                          src={variant.existingMainImage}
-                          alt="Main"
-                          className="w-20 h-20 object-cover rounded-md border"
-                          onError={(e) => { 
-                            console.warn('Failed to load main image from URL:', variant.existingMainImage);
-                            e.currentTarget.src = '/assets/images/no_image.png'; 
-                          }}
-                        />
-                        <p className="text-xs text-muted-foreground mt-1">Existing image</p>
-                      </div>
-                    )}
-                    {!variant.mainImage && !variant.existingMainImage && (
-                      <p className="text-xs text-muted-foreground mt-1">No image uploaded yet</p>
-                    )}
-                  </div>
-
-                  {/* Sub Images Grid */}
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                    {/* Sub Image 1 */}
-                    <div>
-                      <label className="block text-xs font-medium text-foreground mb-1">
-                        Sub Image 1
-                      </label>
-                      <input
-                        type="file"
-                        accept="image/*"
-                        onChange={(e) => handleImageUpload(e, variant.id, 'subImage1')}
-                        className="w-full px-2 py-1 border border-border rounded-md bg-background text-foreground text-xs file:mr-1 file:py-0.5 file:px-2 file:rounded-md file:border-0 file:bg-primary file:text-primary-foreground hover:file:bg-primary/90"
-                      />
-                      {(variant.subImage1 || variant.existingSubImage1) && (
-                        <div className="mt-1">
-                          <img
-                            src={variant.subImage1 ? URL.createObjectURL(variant.subImage1) : variant.existingSubImage1}
-                            alt="Sub 1"
-                            className="w-16 h-16 object-cover rounded-md border"
-                            onError={(e) => { e.currentTarget.src = '/assets/images/no_image.png'; }}
-                          />
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Sub Image 2 */}
-                    <div>
-                      <label className="block text-xs font-medium text-foreground mb-1">
-                        Sub Image 2
-                      </label>
-                      <input
-                        type="file"
-                        accept="image/*"
-                        onChange={(e) => handleImageUpload(e, variant.id, 'subImage2')}
-                        className="w-full px-2 py-1 border border-border rounded-md bg-background text-foreground text-xs file:mr-1 file:py-0.5 file:px-2 file:rounded-md file:border-0 file:bg-primary file:text-primary-foreground hover:file:bg-primary/90"
-                      />
-                      {variant.subImage2 && (
-                        <div className="mt-1">
-                          <img
-                            src={URL.createObjectURL(variant.subImage2)}
-                            alt="Sub 2"
-                            className="w-16 h-16 object-cover rounded-md border"
-                            onError={(e) => { e.currentTarget.src = '/assets/images/no_image.png'; }}
-                          />
-                        </div>
-                      )}
-                      {!variant.subImage2 && variant.existingSubImage2 && (
-                        <div className="mt-1">
-                          <img
-                            src={variant.existingSubImage2}
-                            alt="Sub 2"
-                            className="w-16 h-16 object-cover rounded-md border"
-                            onError={(e) => { 
-                              console.warn('Failed to load sub image 2:', variant.existingSubImage2);
-                              e.currentTarget.src = '/assets/images/no_image.png'; 
-                            }}
-                          />
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Sub Image 3 */}
-                    <div>
-                      <label className="block text-xs font-medium text-foreground mb-1">
-                        Sub Image 3
-                      </label>
-                      <input
-                        type="file"
-                        accept="image/*"
-                        onChange={(e) => handleImageUpload(e, variant.id, 'subImage3')}
-                        className="w-full px-2 py-1 border border-border rounded-md bg-background text-foreground text-xs file:mr-1 file:py-0.5 file:px-2 file:rounded-md file:border-0 file:bg-primary file:text-primary-foreground hover:file:bg-primary/90"
-                      />
-                      {variant.subImage3 && (
-                        <div className="mt-1">
-                          <img
-                            src={URL.createObjectURL(variant.subImage3)}
-                            alt="Sub 3"
-                            className="w-16 h-16 object-cover rounded-md border"
-                            onError={(e) => { e.currentTarget.src = '/assets/images/no_image.png'; }}
-                          />
-                        </div>
-                      )}
-                      {!variant.subImage3 && variant.existingSubImage3 && (
-                        <div className="mt-1">
-                          <img
-                            src={variant.existingSubImage3}
-                            alt="Sub 3"
-                            className="w-16 h-16 object-cover rounded-md border"
-                            onError={(e) => { 
-                              console.warn('Failed to load sub image 3:', variant.existingSubImage3);
-                              e.currentTarget.src = '/assets/images/no_image.png'; 
-                            }}
-                          />
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </div>
+                
               </div>
             ))}
           </div>

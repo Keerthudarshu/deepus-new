@@ -52,7 +52,7 @@ const VideoCall = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <Helmet>
-        <title>Video Call Appointment - AVIRA UDUPU</title>
+        <title>Video Call Appointment - Deepus</title>
         <meta name="description" content="Schedule a video call with our experts for saree styling consultations and product inquiries." />
       </Helmet>
 
@@ -60,7 +60,7 @@ const VideoCall = () => {
 
       <main className="flex-1 bg-gradient-to-br from-slate-50 to-white">
         {/* Page Header */}
-        <div className="bg-gradient-to-r from-primary to-blue-900 text-white py-16 px-4">
+        <div className="bg-gradient-to-r from-primary to-secondary text-white py-16 px-4">
           <div className="max-w-4xl mx-auto text-center">
             <h1 className="text-4xl md:text-5xl font-playfair font-bold mb-4">
               Video Call Appointment
@@ -141,7 +141,7 @@ const VideoCall = () => {
                           className={`px-3 py-2 text-sm rounded-lg border transition-colors ${
                             selectedTime === time
                               ? 'bg-primary text-white border-primary'
-                              : 'border-gray-300 hover:border-primary hover:bg-blue-50'
+                              : 'border-gray-300 hover:border-primary hover:bg-purple-50'
                           }`}
                         >
                           {time}
@@ -156,7 +156,7 @@ const VideoCall = () => {
                     disabled={!appointmentType || !selectedDate || !selectedTime}
                     className={`w-full py-3 px-6 rounded-lg font-semibold transition-all duration-300 ${
                       appointmentType && selectedDate && selectedTime
-                        ? 'bg-gradient-to-r from-primary to-blue-900 text-white shadow-lg hover:from-blue-900 hover:to-primary'
+                        ? 'bg-gradient-to-r from-primary to-secondary text-white shadow-lg hover:from-secondary hover:to-primary'
                         : 'bg-gray-200 text-gray-500 cursor-not-allowed'
                     }`}
                   >
@@ -167,7 +167,7 @@ const VideoCall = () => {
 
               {/* Information Panel */}
               <div>
-                <div className="bg-gradient-to-br from-blue-50 to-white border border-blue-200 rounded-xl p-8 mb-8">
+                <div className="bg-gradient-to-br from-purple-50 to-white border border-purple-200 rounded-xl p-8 mb-8">
                   <h3 className="text-xl font-playfair font-bold text-primary mb-4">
                     What to Expect
                   </h3>
@@ -228,7 +228,7 @@ const VideoCall = () => {
               </h2>
               
               <p className="text-royal-blue mb-8 max-w-2xl mx-auto">
-                Thank you for scheduling your video call with AVIRA UDUPU. We've sent a confirmation email 
+                Thank you for scheduling your video call with Deepus. We've sent a confirmation email 
                 with meeting details. Our expert will connect with you at the scheduled time.
               </p>
               
@@ -261,7 +261,7 @@ const VideoCall = () => {
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <button
                   onClick={() => setIsScheduled(false)}
-                  className="px-6 py-3 bg-gradient-to-r from-primary to-blue-900 text-white font-semibold rounded-lg hover:from-blue-900 hover:to-primary transition-all duration-300"
+                  className="px-6 py-3 bg-gradient-to-r from-primary to-secondary text-white font-semibold rounded-lg hover:from-secondary hover:to-primary transition-all duration-300"
                 >
                   Schedule Another Appointment
                 </button>
@@ -277,7 +277,7 @@ const VideoCall = () => {
         </div>
 
         {/* Support Section */}
-        <div className="bg-gradient-to-r from-primary to-blue-900 text-white py-12 px-4">
+        <div className="bg-gradient-to-r from-primary to-secondary text-white py-12 px-4">
           <div className="max-w-4xl mx-auto text-center">
             <h3 className="text-2xl font-playfair font-bold mb-4">
               Need Immediate Assistance?

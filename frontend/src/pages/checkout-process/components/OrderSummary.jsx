@@ -136,9 +136,9 @@ const OrderSummary = ({
                   <h4 className="font-body font-medium text-sm text-foreground truncate">
                     {item?.name}
                   </h4>
-                  <p className="font-caption text-xs text-muted-foreground">
-                    {item?.variant}
-                  </p>
+                    <p className="font-caption text-xs text-muted-foreground">
+                      {item?.variant}{item?.variantSize && ` • Size: ${item.variantSize}`}
+                    </p>
                 </div>
                 
                 <div className="text-right">

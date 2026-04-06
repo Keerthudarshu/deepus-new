@@ -5,6 +5,7 @@ import com.eduprajna.entity.Product;
 import com.eduprajna.entity.User;
 import com.eduprajna.repository.CartItemRepository;
 import com.eduprajna.repository.ProductRepository;
+import com.eduprajna.repository.ProductVariantRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -14,10 +15,12 @@ import java.util.Optional;
 public class CartService {
     private final CartItemRepository cartRepo;
     private final ProductRepository productRepo;
+    private final ProductVariantRepository productVariantRepo;
 
-    public CartService(CartItemRepository cartRepo, ProductRepository productRepo) {
+    public CartService(CartItemRepository cartRepo, ProductRepository productRepo, ProductVariantRepository productVariantRepo) {
         this.cartRepo = cartRepo;
         this.productRepo = productRepo;
+        this.productVariantRepo = productVariantRepo;
     }
 
     private Optional<CartItem> findExistingItem(User user, Product product, Long variantId, String variantName, String variantColor) {
@@ -65,8 +68,16 @@ public class CartService {
             ci.setVariantColor(variantColor);
             ci.setWeightValue(weightValue);
             ci.setWeightUnit(weightUnit);
+            // Set size from variant if available
+            if (variantId != null) {
+                productVariantRepo.findById(variantId).ifPresent(variant -> ci.setSize(variant.getSize()));
+            }
             return ci;
         });
+                // Always update size if variantId is provided
+                if (variantId != null) {
+                    productVariantRepo.findById(variantId).ifPresent(variant -> item.setSize(variant.getSize()));
+                }
         int current = item.getQuantity() == null ? 0 : item.getQuantity();
         int newQty = current + quantity;
         if (stockQty != null && newQty > stockQty) {

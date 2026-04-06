@@ -96,6 +96,31 @@ const orderApi = {
       console.error('Error fetching order statistics:', error);
       throw new Error(error.response?.data?.error || 'Failed to fetch statistics');
     }
+  },
+
+  /**
+   * Cancel an order
+   * If paid via online payment, automatically initiates refund
+   * @param {number} orderId - Order ID to cancel
+   * @param {string} reason - Reason for cancellation (optional)
+   * @returns {Promise<Object>} Cancelled order details
+   */
+  async cancelOrder(orderId, details = {}) {
+    try {
+      const response = await apiClient.post(`/orders/${orderId}/cancel`, {
+        reason: details?.reason || '',
+        refundMode: details?.refundMode || null,
+        upiId: details?.upiId || null,
+        bankAccountHolder: details?.bankAccountHolder || null,
+        bankAccountNumber: details?.bankAccountNumber || null,
+        bankIfscCode: details?.bankIfscCode || null,
+        bankName: details?.bankName || null,
+      });
+      return response.data;
+    } catch (error) {
+      console.error('Error cancelling order:', error);
+      throw new Error(error.response?.data?.error || 'Failed to cancel order');
+    }
   }
 };
 

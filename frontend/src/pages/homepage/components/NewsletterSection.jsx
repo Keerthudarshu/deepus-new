@@ -74,7 +74,7 @@ const NewsletterSection = () => {
             {/* Content */}
             <div className="text-center lg:text-left">
               <h2 className="font-heading font-bold text-3xl lg:text-4xl text-foreground mb-4">
-                Join <span className="text-royal-blue">Avira Udupu's</span> Family
+                Join <span className="text-royal-blue">Deepus's</span> Family
               </h2>
               <p className="font-body text-lg text-muted-foreground mb-6">
                 Subscribe to our newsletter and get exclusive access to new products, special offers, and traditional recipes straight to your inbox.

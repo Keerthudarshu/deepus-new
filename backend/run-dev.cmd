@@ -2,7 +2,7 @@
 REM Development startup script with proper JVM heap settings
 REM This prevents OutOfMemoryError during heavy operations
 
-echo Starting Avira Udupu Backend with 512MB heap...
+echo Starting Deepus Backend with 512MB heap...
 
 REM Set Maven options for JVM heap size and network preferences
  REM Force IPv4 to avoid network unreachable errors with Gmail SMTP

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 50px auto; }
+        .section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        input[type="file"] { margin: 10px 0; }
+        button { padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 3px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        .log { background: #f5f5f5; padding: 10px; margin-top: 10px; border-radius: 3px; max-height: 300px; overflow-y: auto; }
+        .success { color: green; }
+        .error { color: red; }
+        img { max-width: 200px; margin-top: 10px; border: 1px solid #ddd; border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <h1>Backend Upload Test</h1>
+    
+    <div class="section">
+        <h2>1. Test Backend Health</h2>
+        <button onclick="testBackend()">Check Backend</button>
+        <div id="backendLog" class="log"></div>
+    </div>
+
+    <div class="section">
+        <h2>2. Test File Upload</h2>
+        <input type="file" id="fileInput" multiple accept="image/*">
+        <button onclick="testUpload()">Upload Files</button>
+        <div id="uploadLog" class="log"></div>
+    </div>
+
+    <div class="section">
+        <h2>3. Test Image Display</h2>
+        <button onclick="testImageDisplay()">Load Uploaded Images</button>
+        <div id="imageContainer"></div>
+    </div>
+
+    <script>
+        const BACKEND_URL = 'http://localhost:8080';
+        const API_URL = BACKEND_URL + '/api';
+
+        function log(elementId, message, isError = false) {
+            const logEl = document.getElementById(elementId);
+            const timestamp = new Date().toLocaleTimeString();
+            const className = isError ? 'error' : 'success';
+            logEl.innerHTML += `<div class="${className}">[${timestamp}] ${message}</div>`;
+            logEl.scrollTop = logEl.scrollHeight;
+        }
+
+        async function testBackend() {
+            const logId = 'backendLog';
+            document.getElementById(logId).innerHTML = '';
+            log(logId, 'Testing backend connection...');
+            
+            try {
+                const response = await fetch(API_URL + '/products', { method: 'GET' });
+                if (response.ok) {
+                    log(logId, '✓ Backend is running at ' + BACKEND_URL);
+                } else {
+                    log(logId, '✗ Backend responded with status: ' + response.status, true);
+                }
+            } catch (error) {
+                log(logId, '✗ Cannot connect to backend: ' + error.message, true);
+            }
+        }
+
+        async function testUpload() {
+            const logId = 'uploadLog';
+            document.getElementById(logId).innerHTML = '';
+            const fileInput = document.getElementById('fileInput');
+            
+            if (!fileInput.files.length) {
+                log(logId, 'Please select files first', true);
+                return;
+            }
+
+            const formData = new FormData();
+            for (let file of fileInput.files) {
+                formData.append('files', file);
+                log(logId, 'Adding file: ' + file.name + ' (' + (file.size / 1024).toFixed(2) + 'KB)');
+            }
+
+            try {
+                log(logId, 'Uploading to ' + API_URL + '/admin/upload/attachments...');
+                const response = await fetch(API_URL + '/admin/upload/attachments', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    log(logId, '✗ Upload failed: ' + response.statusText, true);
+                    return;
+                }
+
+                const data = await response.json();
+                log(logId, '✓ Upload successful!');
+                
+                if (data.files && Array.isArray(data.files)) {
+                    data.files.forEach((url, idx) => {
+                        log(logId, `File ${idx + 1}: <a href="${url}" target="_blank">${url}</a>`);
+                        // Store for later testing
+                        localStorage.setItem(`testUrl_${idx}`, url);
+                    });
+                } else {
+                    log(logId, 'Response: ' + JSON.stringify(data));
+                }
+            } catch (error) {
+                log(logId, '✗ Error: ' + error.message, true);
+            }
+        }
+
+        function testImageDisplay() {
+            const container = document.getElementById('imageContainer');
+            container.innerHTML = '';
+            
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (key.startsWith('testUrl_')) {
+                    const url = localStorage.getItem(key);
+                    const img = document.createElement('div');
+                    img.style.marginBottom = '20px';
+                    img.innerHTML = `
+                        <p><strong>URL:</strong> <code>${url}</code></p>
+                        <img src="${url}" alt="uploaded" onerror="this.innerHTML='Failed to load'">
+                    `;
+                    container.appendChild(img);
+                }
+            }
+
+            if (container.innerHTML === '') {
+                container.innerHTML = '<p>No uploaded images found. Please upload files first.</p>';
+            }
+        }
+
+        // Test backend on page load
+        window.onload = testBackend;
+    </script>
+</body>
+</html>

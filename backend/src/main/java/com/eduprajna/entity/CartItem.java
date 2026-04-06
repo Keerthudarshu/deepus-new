@@ -23,6 +23,7 @@ public class CartItem {
     @Column(nullable = false)
     private Double priceAtAdd; // snapshot price
 
+
     // Variant-related fields
     @Column(name = "variant_id")
     private Long variantId; // ID of the selected variant
@@ -36,11 +37,16 @@ public class CartItem {
     @Column(name = "variant_color", length = 50)
     private String variantColor; // Color of the selected variant
     
+    @Column(name = "size", length = 50)
+    private String size; // Size of the selected variant
+    
     @Column(name = "weight_value")
     private Double weightValue; // e.g., 200.0
     
     @Column(name = "weight_unit")
     private String weightUnit; // e.g., "ml"
+    public String getSize() { return size; }
+    public void setSize(String size) { this.size = size; }
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }

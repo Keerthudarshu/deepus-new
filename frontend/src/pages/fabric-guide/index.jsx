@@ -72,7 +72,7 @@ const FabricGuide = () => {
   return (
     <div className="min-h-screen flex flex-col bg-white">
       <Helmet>
-        <title>Saree Fabric Guide - AVIRA UDUPU</title>
+        <title>Saree Fabric Guide - Deepus</title>
         <meta name="description" content="Discover our premium saree fabrics - from pure silk to cotton. Learn about each fabric type, care instructions, and perfect occasions." />
       </Helmet>
 
@@ -86,7 +86,7 @@ const FabricGuide = () => {
             alt="Fabric Guide"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-primary/70 to-blue-900/60 flex items-center justify-center">
+          <div className="absolute inset-0 bg-gradient-to-r from-primary/70 to-secondary/60 flex items-center justify-center\">
             <div className="text-center text-white">
               <h1 className="text-5xl md:text-6xl font-playfair font-bold mb-4">Fabric Guide</h1>
               <p className="text-xl md:text-2xl font-crimson">Explore the Perfect Fabric for Your Style</p>
@@ -99,13 +99,13 @@ const FabricGuide = () => {
           <div className="max-w-4xl mx-auto text-center">
             <h2 className="text-4xl font-playfair font-bold text-primary mb-6">Understanding Saree Fabrics</h2>
             <p className="text-lg text-royal-blue font-crimson leading-relaxed mb-8">
-              The choice of fabric defines the character and comfort of your saree. At AVIRA UDUPU, we work with the finest fabrics sourced from trusted mills, each selected for its quality, durability, and aesthetic appeal. Let us guide you through our premium fabric collection.
+              The choice of fabric defines the character and comfort of your saree. At Deepus, we work with the finest fabrics sourced from trusted mills, each selected for its quality, durability, and aesthetic appeal. Let us guide you through our premium fabric collection.
             </p>
           </div>
         </section>
 
         {/* Fabrics Showcase */}
-        <section className="py-16 px-4 md:px-8 bg-gradient-to-br from-slate-50 to-blue-50">
+        <section className="py-16 px-4 md:px-8 bg-gradient-to-br from-slate-50 to-purple-50">
           <div className="max-w-6xl mx-auto">
             {/* Main Fabric Display */}
             <div className="mb-12">
@@ -151,7 +151,7 @@ const FabricGuide = () => {
                   </div>
 
                   {/* Occasions */}
-                  <div className="bg-blue-50 rounded-lg p-4">
+                  <div className="bg-purple-50 rounded-lg p-4">
                     <h3 className="font-playfair font-bold text-primary mb-2">Perfect For</h3>
                     <p className="text-royal-blue font-crimson text-sm">{fabrics[activeFabric].occasions}</p>
                   </div>
@@ -167,7 +167,7 @@ const FabricGuide = () => {
                     className={`px-6 py-2 rounded-full font-semibold transition-all duration-300 ${
                       activeFabric === idx
                         ? 'bg-primary text-white shadow-lg'
-                        : 'bg-white text-primary border-2 border-primary hover:bg-blue-50'
+                        : 'bg-white text-primary border-2 border-primary hover:bg-purple-50'
                     }`}
                   >
                     {fabric.name}
@@ -195,7 +195,7 @@ const FabricGuide = () => {
                 </thead>
                 <tbody className="divide-y divide-gray-200">
                   {fabrics.map((fabric, idx) => (
-                    <tr key={idx} className="hover:bg-blue-50 transition-colors">
+                    <tr key={idx} className="hover:bg-purple-50 transition-colors">
                       <td className="px-6 py-4 font-playfair font-semibold text-primary">{fabric.name}</td>
                       <td className="px-6 py-4 text-royal-blue">{'⭐'.repeat(Math.floor(Math.random() * 3) + 3)}</td>
                       <td className="px-6 py-4 text-royal-blue">{'⭐'.repeat(Math.floor(Math.random() * 3) + 3)}</td>
@@ -210,7 +210,7 @@ const FabricGuide = () => {
         </section>
 
         {/* Care Tips Section */}
-        <section className="py-16 px-4 md:px-8 bg-gradient-to-br from-blue-50 to-slate-50">
+        <section className="py-16 px-4 md:px-8 bg-gradient-to-br from-purple-50 to-slate-50">
           <div className="max-w-6xl mx-auto">
             <h2 className="text-4xl font-playfair font-bold text-primary mb-12 text-center">Saree Care Tips</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -257,7 +257,7 @@ const FabricGuide = () => {
         </section>
 
         {/* CTA Section */}
-        <section className="py-16 px-4 md:px-8 bg-gradient-to-r from-primary to-blue-900">
+        <section className="py-16 px-4 md:px-8 bg-gradient-to-r from-primary to-secondary">
           <div className="max-w-4xl mx-auto text-center text-white">
             <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-6">Find Your Perfect Fabric</h2>
             <p className="text-lg md:text-xl mb-8 font-crimson">

@@ -7,13 +7,13 @@ import Button from '../../../components/ui/Button';
 const RelatedProducts = ({ products, onAddToCart }) => {
   const handleAddToCart = (product) => {
     const variant = product?.variants?.[0];
-    const variantLabel = variant?.color || variant?.weight || 'Default';
+    const variantLabel = variant?.size || variant?.weight || variant?.color || 'Default';
 
     onAddToCart({
       productId: product?.id,
       variantId: variant?.id,
       variant: variantLabel,
-      color: variant?.color,
+      color: undefined,
       image: variant?.mainImage || product?.image,
       price: variant?.price,
       originalPrice: variant?.originalPrice,
@@ -75,7 +75,7 @@ const RelatedProducts = ({ products, onAddToCart }) => {
                     </h4>
                   </Link>
                   <p className="font-caption text-sm text-muted-foreground mt-1">
-                    {product?.variants?.[0]?.color || product?.variants?.[0]?.weight || 'Default'}
+                    {product?.variants?.[0]?.size || product?.variants?.[0]?.weight || product?.variants?.[0]?.color || 'Default'}
                   </p>
                 </div>
 

@@ -3,6 +3,8 @@ package com.eduprajna.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.EnumType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -31,8 +33,12 @@ public class Product {
     @Column(length = 100)
     private String subcategory;
 
-    @Column(length = 50)
+    @Column(length = 500)
     private String fabric;
+    
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 10)
+    private Gender gender;
     
     private Boolean inStock;
     
@@ -41,6 +47,18 @@ public class Product {
 
     @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<com.eduprajna.entity.ProductVariant> variants = new ArrayList<>();
+
+    @Column(length = 500)
+    private String mainImage;
+
+    @Column(length = 500)
+    private String subImage1;
+
+    @Column(length = 500)
+    private String subImage2;
+
+    @Column(length = 500)
+    private String subImage3;
 
     public Long getId() {
         return id;
@@ -88,6 +106,46 @@ public class Product {
 
     public void setFabric(String fabric) {
         this.fabric = fabric;
+    }
+
+    public Gender getGender() {
+        return gender;
+    }
+
+    public void setGender(Gender gender) {
+        this.gender = gender;
+    }
+
+    public String getMainImage() {
+        return mainImage;
+    }
+
+    public void setMainImage(String mainImage) {
+        this.mainImage = mainImage;
+    }
+
+    public String getSubImage1() {
+        return subImage1;
+    }
+
+    public void setSubImage1(String subImage1) {
+        this.subImage1 = subImage1;
+    }
+
+    public String getSubImage2() {
+        return subImage2;
+    }
+
+    public void setSubImage2(String subImage2) {
+        this.subImage2 = subImage2;
+    }
+
+    public String getSubImage3() {
+        return subImage3;
+    }
+
+    public void setSubImage3(String subImage3) {
+        this.subImage3 = subImage3;
     }
 
     public Boolean getInStock() {
@@ -149,9 +207,10 @@ public class Product {
     }
 
     public String getImageUrl() {
-        if (variants != null && !variants.isEmpty()) {
-            return variants.get(0).getMainImage();
-        }
+        if (this.mainImage != null && !this.mainImage.isBlank()) return this.mainImage;
+        if (this.subImage1 != null && !this.subImage1.isBlank()) return this.subImage1;
+        if (this.subImage2 != null && !this.subImage2.isBlank()) return this.subImage2;
+        if (this.subImage3 != null && !this.subImage3.isBlank()) return this.subImage3;
         return null;
     }
 

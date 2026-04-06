@@ -25,7 +25,7 @@ public class MockEmailService {
      */
     public boolean sendPasswordResetEmail(String recipientEmail, String username, String resetLink) {
         try {
-            String subject = "Avira Udupu - Password Reset Request";
+            String subject = "Deepus - Password Reset Request";
             String body = buildPasswordResetEmailBody(username, resetLink, recipientEmail);
             
             logEmail(recipientEmail, subject, body, "MOCK", null);
@@ -42,7 +42,7 @@ public class MockEmailService {
             return true;
         } catch (Exception e) {
             logger.error("Error in mock password reset email", e);
-            logEmail(recipientEmail, "Avira Udupu - Password Reset Request", "", "FAILED", e.getMessage());
+            logEmail(recipientEmail, "Deepus - Password Reset Request", "", "FAILED", e.getMessage());
             return false;
         }
     }
@@ -51,7 +51,7 @@ public class MockEmailService {
      * Mock send credentials email - logs to console and database
      */
     public boolean sendCredentialsEmail(String recipientEmail, String username, String password) {
-        String subject = "Avira Udupu - Your Account Credentials";
+        String subject = "Deepus - Your Account Credentials";
         try {
             String body = "Hello " + username + ",\n\n" +
                          "Here are your account credentials:\n\n" +
@@ -60,7 +60,7 @@ public class MockEmailService {
                          "Password: " + password + "\n\n" +
                          "Please keep these credentials secure and change your password after first login.\n\n" +
                          "Best regards,\n" +
-                         "Avira Udupu Support Team";
+                         "Deepus Support Team";
             
             logEmail(recipientEmail, subject, body, "MOCK", null);
             
@@ -93,7 +93,7 @@ public class MockEmailService {
                "- Email: " + email + "\n\n" +
                "If you did not request a password reset, please ignore this email.\n\n" +
                "Best regards,\n" +
-               "Avira Udupu Support Team";
+               "Deepus Support Team";
     }
     
     /**

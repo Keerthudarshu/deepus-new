@@ -4,7 +4,7 @@ services:
     env: java
     plan: free
     buildCommand: "chmod +x ./mvnw && ./mvnw clean package -DskipTests"
-    startCommand: "java -Dserver.port=$PORT -jar target/avira-udupu-0.0.1-SNAPSHOT.jar"
+    startCommand: "java -Dserver.port=$PORT -jar target/deepus-0.0.1-SNAPSHOT.jar"
     healthCheckPath: "/api/health"
     envVars:
       - key: SPRING_PROFILES_ACTIVE

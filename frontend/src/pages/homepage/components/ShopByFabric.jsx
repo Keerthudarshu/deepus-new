@@ -144,7 +144,7 @@ const ShopByFabric = () => {
                 className="inline-flex items-center justify-center px-6 py-3 bg-primary text-white font-serif font-semibold rounded-full hover:bg-primary/90 transition-colors duration-300"
               >
                 <Icon name="Grid" size={20} className="mr-2" />
-                View All Sarees
+                View All
               </Link>
               <a 
                 href="tel:+919876543210"

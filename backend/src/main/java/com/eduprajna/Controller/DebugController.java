@@ -50,7 +50,6 @@ public class DebugController {
         map.put("color", v.getColor());
         map.put("weightValue", v.getWeightValue());
         map.put("weightUnit", v.getWeightUnit());
-        map.put("mainImage", v.getMainImage());
         return map;
     }
 }

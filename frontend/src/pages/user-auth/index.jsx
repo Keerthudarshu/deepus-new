@@ -134,7 +134,7 @@ const UserAuth = () => {
               </h1>
               <p className="text-muted-foreground">
                 {isLogin && 'Sign in to your account'}
-                {isRegister && (<span>Join <span className="text-royal-blue">Avira Udupu's</span> Family</span>)}
+                {isRegister && (<span>Join <span className="text-royal-blue">Deepus's</span> Family</span>)}
                 {isForgot && 'We will email you a reset link'}
               </p>
               {location.state?.message && (

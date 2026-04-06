@@ -8,8 +8,8 @@ const AboutUs = () => {
   return (
     <div className="min-h-screen flex flex-col bg-white">
       <Helmet>
-        <title>About AVIRA UDUPU - Premium Handcrafted Sarees</title>
-        <meta name="description" content="Discover the story behind AVIRA UDUPU - handcrafted luxury sarees blending traditional artistry with modern elegance." />
+        <title>About Deepus - Premium Handcrafted Sarees</title>
+        <meta name="description" content="Discover the story behind Deepus - handcrafted luxury sarees blending traditional artistry with modern elegance." />
       </Helmet>
 
       <Header />
@@ -19,10 +19,10 @@ const AboutUs = () => {
         <section className="relative h-96 md:h-[500px] overflow-hidden">
           <img
             src="https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=1200&h=600&fit=crop"
-            alt="AVIRA UDUPU Brand"
+            alt="Deepus Brand"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-primary/80 to-blue-900/70 flex items-center justify-center">
+          <div className="absolute inset-0 bg-gradient-to-r from-primary/80 to-secondary/70 flex items-center justify-center">
             <div className="text-center text-white">
               <h1 className="text-5xl md:text-6xl font-playfair font-bold mb-4">Our Story</h1>
               <p className="text-xl md:text-2xl max-w-2xl mx-auto font-crimson">
@@ -33,7 +33,7 @@ const AboutUs = () => {
         </section>
 
         {/* About Section 1 */}
-        <section className="py-20 px-4 md:px-8 bg-gradient-to-br from-blue-50 to-white">
+        <section className="py-20 px-4 md:px-8 bg-gradient-to-br from-purple-50 to-white">
           <div className="max-w-6xl mx-auto">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
               <div>
@@ -41,7 +41,7 @@ const AboutUs = () => {
                   A Legacy of Craftsmanship
                 </h2>
                 <p className="text-royal-blue text-lg font-crimson mb-4 leading-relaxed">
-                  In the heart of Udupi, where the gentle sea breeze carries whispers of ancient traditions, AVIRA UDUPU was born from a deep reverence for the art of handloom weaving. What started as a small workshop has blossomed into a celebration of South India's rich textile heritage.
+                  In the heart of Udupi, where the gentle sea breeze carries whispers of ancient traditions, Deepus was born from a deep reverence for the art of handloom weaving. What started as a small workshop has blossomed into a celebration of South India's rich textile heritage.
                 </p>
                 <p className="text-royal-blue text-lg font-crimson mb-6 leading-relaxed">
                   Each saree in our collection tells a story – of skilled hands that have mastered their craft over generations, of threads that carry the dreams of artisans, and of designs that honor both tradition and the evolving taste of the modern woman.
@@ -73,7 +73,7 @@ const AboutUs = () => {
         <section className="py-20 px-4 md:px-8 bg-white">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-16">
-              <h2 className="text-4xl md:text-5xl font-playfair font-bold text-primary mb-6">The Heart Behind AVIRA UDUPU</h2>
+              <h2 className="text-4xl md:text-5xl font-playfair font-bold text-primary mb-6">The Heart Behind Deepus</h2>
               <p className="text-royal-blue text-lg max-w-3xl mx-auto font-crimson">
                 A story of passion, purpose, and an unshakeable belief in the power of traditional craftsmanship.
               </p>
@@ -82,14 +82,14 @@ const AboutUs = () => {
               <div className="order-2 lg:order-1">
                 <img
                   src="/assets/images/founder.jpg"
-                  alt="Founder of Avira Udupu"
+                  alt="Founder of Deepus"
                   className="rounded-lg shadow-xl w-full"
                 />
               </div>
               <div className="order-1 lg:order-2">
                 <h3 className="text-3xl font-playfair font-bold text-primary mb-6">Threads of Destiny</h3>
                 <p className="text-royal-blue text-lg mb-6 font-crimson leading-relaxed">
-                  Mrs. Kamakshi Hegde's journey with textiles began in her grandmother's home, where she watched mesmerized as intricate patterns emerged from simple wooden looms. Those early memories planted a seed that would grow into AVIRA UDUPU.
+                  Mrs. Kamakshi Hegde's journey with textiles began in her grandmother's home, where she watched mesmerized as intricate patterns emerged from simple wooden looms. Those early memories planted a seed that would grow into Deepus.
                 </p>
                 <p className="text-royal-blue text-lg mb-6 font-crimson leading-relaxed">
                   In 1998, with a small team of master weavers and an unwavering commitment to quality, she established our first workshop. Her vision was simple yet profound: to ensure that the extraordinary skills of South Indian artisans would not only survive but thrive in the modern world.
@@ -105,7 +105,7 @@ const AboutUs = () => {
 
 
         {/* Process Section */}
-        <section className="py-20 px-4 md:px-8 bg-gradient-to-br from-slate-50 to-blue-50">
+        <section className="py-20 px-4 md:px-8 bg-gradient-to-br from-slate-50 to-purple-50">
           <div className="max-w-6xl mx-auto">
             <h2 className="text-4xl md:text-5xl font-playfair font-bold text-primary mb-16 text-center">
               The Journey of a Saree
@@ -130,7 +130,7 @@ const AboutUs = () => {
         </section>
 
         {/* CTA Section */}
-        <section className="py-16 px-4 md:px-8 bg-gradient-to-r from-primary to-blue-900">
+        <section className="py-16 px-4 md:px-8 bg-gradient-to-r from-primary to-secondary">
           <div className="max-w-4xl mx-auto text-center text-white">
             <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-6">
               Begin Your Journey With Us

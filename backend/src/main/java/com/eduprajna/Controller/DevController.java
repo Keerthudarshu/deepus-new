@@ -136,40 +136,29 @@ public class DevController {
                     return categoryRepository.save(c);
                 });
 
-            String[] subcats = new String[] {
-                "Bentex 2D",
-                "Bentex 3D",
-                "Digital Print 2D",
-                "Bentex Silk",
-                "3D Pattern Saree",
-                "Partly Saree",
-                "Half-and-Half Saree",
-                "Ganda Berunda",
-                "Single-Line Border",
-                "Salli Line Design",
-                "Checks Pattern",
-                "Multi-Colour",
-                "Cutwork Embroidery Design",
-                "Mango Border",
-                "Dola Checks 3D Print"
+            // Subcategories are now common across all categories, not category-specific
+            String[] subcats = {
+                "Casual Wear",
+                "Ethnic Wear",
+                "Party Wear",
+                "Wedding Wear",
+                "Western Wear",
+                "Winter Wear"
             };
 
             int created = 0;
             for (String name : subcats) {
-                if (subcategoryRepository.existsByNameAndCategoryId(name, category.getId())) {
+                if (subcategoryRepository.existsByName(name)) {
                     continue;
                 }
                 Subcategory sc = new Subcategory();
                 sc.setName(name);
-                sc.setCategory(category);
                 subcategoryRepository.save(sc);
                 created++;
             }
 
             return ResponseEntity.ok(Map.of(
-                "message", "Subcategories seeded",
-                "categoryId", category.getId(),
-                "category", category.getName(),
+                "message", "Subcategories seeded (common across all categories)",
                 "created", created
             ));
         } catch (Exception e) {

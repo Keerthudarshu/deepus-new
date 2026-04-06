@@ -9,9 +9,9 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.eduprajna</groupId>
-	<artifactId>avira-udupu</artifactId>
+	<artifactId>deepus</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>avira-udupu</name>
+	<name>deepus</name>
 	<description>Spring Boot project for managing e-commerce</description>
 	<url/>
 	<licenses>
@@ -27,7 +27,7 @@
 		<url/>
 	</scm>
 	<properties>
-		<java.version>21</java.version>
+		<java.version>25</java.version>
 	</properties>
 	<dependencies>
 		<dependency>

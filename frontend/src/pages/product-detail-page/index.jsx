@@ -72,7 +72,7 @@ const ProductDetailPage = () => {
         // Try to fetch from backend API first
         let productData = null;
         try {
-          productData = await productApi.getById(productId);
+          productData = await productApi.getById(productId, { isPublic: true });
           console.log('Successfully loaded product from API:', productData);
           console.log('Product image data:', {
             images: productData?.images,
@@ -135,6 +135,7 @@ const ProductDetailPage = () => {
           })(),
           variants: (productData?.variants || []).map(v => ({
             ...v,
+            size: v?.size,
             stock: v?.stockQuantity ?? 0,
             mainImage: resolveImageUrl(v?.mainImage),
             subImage1: resolveImageUrl(v?.subImage1),
@@ -232,11 +233,26 @@ const ProductDetailPage = () => {
 
         // Load related products (same category, excluding current)
         try {
-          const all = await productApi.getAll();
+          const all = await productApi.getAll({ isPublic: true });
           const items = Array.isArray(all) ? all : [];
-          const sameCategory = items
+          
+          // First try to get products from same category
+          let sameCategory = items
             .filter(p => (p?.category || p?.categoryId) === normalizedProduct.category && p?.id !== normalizedProduct.id)
             .slice(0, 8);
+          
+          // If no products in same category, get newest products instead
+          if (sameCategory.length === 0) {
+            sameCategory = items
+              .filter(p => p?.id !== normalizedProduct.id)
+              .sort((a, b) => {
+                // Sort by ID descending (assuming higher ID = newer)
+                const idA = parseInt(a?.id) || 0;
+                const idB = parseInt(b?.id) || 0;
+                return idB - idA;
+              })
+              .slice(0, 8);
+          }
 
           // Normalize for RelatedProducts card structure
           const normalizedRelated = sameCategory.map(p => {
@@ -245,6 +261,7 @@ const ProductDetailPage = () => {
               ? variantList.map(v => ({
                   id: v?.id,
                   color: v?.color,
+                  size: v?.size,
                   weight: v?.weight,
                   price: parseFloat(v?.price ?? v?.salePrice ?? p?.price ?? 0) || 0,
                   originalPrice: parseFloat(v?.originalPrice ?? v?.price ?? p?.originalPrice ?? p?.price ?? 0) || 0,
@@ -317,18 +334,18 @@ const ProductDetailPage = () => {
       productId: item?.productId || targetProduct?.id,
       variantId: item?.variantId || variant?.id,
       name: targetProduct?.name,
-      variant: item?.variant || variant?.color || variant?.weight,
+      variant: item?.variant || variant?.size || variant?.weight || variant?.color,
       price: parseFloat(item?.price ?? variant?.price) || 0,
       originalPrice: parseFloat(item?.originalPrice ?? variant?.originalPrice ?? variant?.price) || 0,
       image: item?.image || variant?.mainImage || targetProduct?.images?.[0] || targetProduct?.image,
-      color: item?.color || variant?.color,
+      color: undefined,
       category: targetProduct?.category,
       brand: targetProduct?.brand
     };
 
     console.log('Detail Page - Adding to cart:', {
       variantId: productToAdd.variantId,
-      variantColor: productToAdd.color,
+      variantLabel: productToAdd.variant,
       variantPrice: productToAdd.price,
       variantMainImage: variant?.mainImage,
       finalImage: productToAdd.image,

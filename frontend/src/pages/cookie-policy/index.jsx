@@ -7,15 +7,15 @@ const CookiePolicy = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <Helmet>
-        <title>Cookie Policy - AVIRA UDUPU</title>
-        <meta name="description" content="Learn how AVIRA UDUPU uses cookies and similar tracking technologies on our website." />
+        <title>Cookie Policy - Deepus</title>
+        <meta name="description" content="Learn how Deepus uses cookies and similar tracking technologies on our website." />
       </Helmet>
 
       <Header />
 
       <main className="flex-1 bg-gradient-to-br from-slate-50 to-white">
         {/* Page Header */}
-        <div className="bg-gradient-to-r from-primary to-blue-900 text-white py-16 px-4">
+        <div className="bg-gradient-to-r from-primary to-secondary text-white py-16 px-4">
           <div className="max-w-4xl mx-auto text-center">
             <h1 className="text-4xl md:text-5xl font-playfair font-bold mb-4">
               Cookie Policy
@@ -30,7 +30,7 @@ const CookiePolicy = () => {
         <div className="max-w-4xl mx-auto px-4 py-16">
           <div className="prose prose-lg max-w-none">
             <p className="text-royal-blue mb-6">
-              This Cookie Policy explains how AVIRA UDUPU ("we," "us," or "our") uses cookies and similar 
+              This Cookie Policy explains how Deepus ("we," "us," or "our") uses cookies and similar 
               technologies to recognize you when you visit our website. It explains what these technologies 
               are and why we use them, as well as your rights to control our use of them.
             </p>
@@ -155,14 +155,14 @@ const CookiePolicy = () => {
               <div className="text-royal-blue">
                 <p><strong>Email:</strong> care@aviraudupu.com</p>
                 <p><strong>Phone:</strong> +91 9674373838</p>
-                <p><strong>Address:</strong> AVIRA UDUPU, Bangalore, Karnataka, India</p>
+                <p><strong>Address:</strong> Deepus, Bangalore, Karnataka, India</p>
               </div>
             </div>
           </div>
         </div>
 
         {/* Contact CTA */}
-        <div className="bg-gradient-to-r from-primary to-blue-900 text-white py-12 px-4">
+        <div className="bg-gradient-to-r from-primary to-secondary text-white py-12 px-4">
           <div className="max-w-4xl mx-auto text-center">
             <h3 className="text-2xl font-playfair font-bold mb-4">
               Questions About Our Cookie Policy?

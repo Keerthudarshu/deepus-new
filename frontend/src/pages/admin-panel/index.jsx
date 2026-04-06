@@ -5,8 +5,11 @@ import AdminHeader from './components/AdminHeader';
 import ProductManagement from './components/ProductManagement';
 import UserManagement from './components/UserManagement';
 import OrderManagement from './components/OrderManagement';
+import ReturnManagement from './components/ReturnManagement';
+import RefundManagement from './components/RefundManagement';
 import Dashboard from './components/Dashboard';
 import Settings from './components/Settings';
+import CancelledOrders from './components/CancelledOrders';
 
 const AdminPanel = () => {
   const [currentUser, setCurrentUser] = useState(null);
@@ -54,6 +57,12 @@ const AdminPanel = () => {
         return <UserManagement />;
       case 'orders':
         return <OrderManagement />;
+      case 'returns':
+        return <ReturnManagement />;
+      case 'refunds':
+        return <RefundManagement />;
+      case 'cancelled':
+        return <CancelledOrders />;
       case 'settings':
         return <Settings />;
       default:

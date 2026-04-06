@@ -8,15 +8,15 @@ const Shipping = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <Helmet>
-        <title>Shipping Details - AVIRA UDUPU</title>
-        <meta name="description" content="Learn about our shipping policies, delivery times, and international shipping options at AVIRA UDUPU." />
+        <title>Shipping Details - Deepus</title>
+        <meta name="description" content="Learn about our shipping policies, delivery times, and international shipping options at Deepus." />
       </Helmet>
 
       <Header />
 
       <main className="flex-1 bg-gradient-to-br from-slate-50 to-white">
         {/* Page Header */}
-        <div className="bg-gradient-to-r from-primary to-blue-900 text-white py-16 px-4">
+        <div className="bg-gradient-to-r from-primary to-secondary text-white py-16 px-4">
           <div className="max-w-4xl mx-auto text-center">
             <h1 className="text-4xl md:text-5xl font-playfair font-bold mb-4">
               Shipping Details
@@ -185,7 +185,7 @@ const Shipping = () => {
         </div>
 
         {/* Contact CTA */}
-        <div className="bg-gradient-to-r from-primary to-blue-900 text-white py-12 px-4">
+        <div className="bg-gradient-to-r from-primary to-secondary text-white py-12 px-4">
           <div className="max-w-4xl mx-auto text-center">
             <h3 className="text-2xl font-playfair font-bold mb-4">
               Questions About Shipping?

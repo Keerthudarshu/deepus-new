@@ -160,7 +160,13 @@ const ProductCollectionGrid = () => {
         let apiProducts = [];
         try {
           console.log('Fetching products from backend API...');
-          const res = await productApi.getAll();
+          const genderParam = searchParams.get('gender');
+          const categoryParam = searchParams.get('category');
+          const res = await productApi.getAll({ 
+            gender: genderParam,
+            category: categoryParam,
+            isPublic: true
+          });
           // Spring Boot API returns array directly
           apiProducts = Array.isArray(res) ? res : [];
           console.log('Successfully loaded products from API:', apiProducts.length);
@@ -188,14 +194,16 @@ const ProductCollectionGrid = () => {
           bestseller: Boolean(p?.bestseller),
           image: resolveImageUrl(p),
           description: p?.description || '',
+          gender: p?.gender,
           // Include stock fields when present; treat missing as unlimited
           stockQuantity: p?.stockQuantity ?? null,
           inStock: p?.inStock !== false, // Default to true if not specified
-          weight: p?.weight || 'N/A',
-          // Include variants array from backend with color information
+          weight: p?.weight || '-',
+          // Include variants array from backend with size information
           variants: Array.isArray(p?.variants) ? p.variants.map(v => ({
             id: v?.id,
             color: v?.color || '',
+            size: v?.size || '',
             price: v?.price || p?.price || 0,
             salePrice: v?.price || p?.salePrice || 0,
             originalPrice: v?.originalPrice || p?.originalPrice || 0,
@@ -207,51 +215,60 @@ const ProductCollectionGrid = () => {
           })) : []
         }));
 
-        // Apply URL filters
-        const categoryParam = (searchParams.get('category') || '').toLowerCase();
-        const fabricParam = (searchParams.get('fabric') || '').toLowerCase();
-        const searchParamRaw = searchParams.get('search') || '';
-        const searchParam = searchParamRaw.toLowerCase();
-
-        let working = normalizedProducts;
-        if (categoryParam) {
-          working = working.filter(p => String(p?.category || '').toLowerCase() === categoryParam);
-        }
-        if (fabricParam) {
-          working = working.filter(p => String(p?.fabric || '').toLowerCase() === fabricParam);
-        }
-        if (searchParam) {
-          // Prefer exact name match; if none, fallback to substring contains
-          const exact = working.filter(p => String(p?.name || '').toLowerCase() === searchParam);
-          working = exact.length > 0 ? exact : working.filter(p => String(p?.name || '').toLowerCase().includes(searchParam));
-        }
-
         setProducts(normalizedProducts);
-        setFilteredProducts(working);
+        // We no longer setFilteredProducts(working) here, 
+        // as the second useEffect handles all filtering consistently.
         
         // Generate categories from all products with mapping
         const categories = generateCategoriesFromProducts(normalizedProducts, categoryMapping);
-        console.log('Generated categories for FilterSidebar:', categories);
         setAvailableCategories(categories);
       } catch (error) {
         console.error('Error loading products:', error);
-        // Set empty array as fallback
         setProducts([]);
-        setFilteredProducts([]);
         setAvailableCategories([]);
       } finally {
         setLoading(false);
       }
     };
-
     loadProducts();
-  }, [location.search]); // Depend on location.search for category filtering
+  }, [location.search]);
+
+  // URL Parameters for filtering
+  const categoryParam = (searchParams.get('category') || '').toLowerCase();
+  const genderParam = (searchParams.get('gender') || '').toUpperCase();
+  const fabricParam = (searchParams.get('fabric') || '').toLowerCase();
+  const searchParam = (searchParams.get('search') || '').toLowerCase();
 
   // Filter and sort products
   useEffect(() => {
     let filtered = [...products];
 
-    // Apply filters
+    // Apply URL parameters as baseline filters
+    if (genderParam) {
+      filtered = filtered.filter(p => String(p?.gender || '').toUpperCase() === genderParam);
+    }
+
+    if (categoryParam) {
+      filtered = filtered.filter(p => {
+        const pCat = String(p?.category || '').toLowerCase();
+        // Handle naming mismatch for Kurtha Sets and other variations
+        if (categoryParam === 'kurtha sets' || categoryParam === 'kurta sets') {
+          return pCat === 'kurtha sets' || pCat === 'kurta sets' || pCat === 'girls kurta set';
+        }
+        return pCat === categoryParam;
+      });
+    }
+
+    if (fabricParam) {
+      filtered = filtered.filter(p => String(p?.fabric || '').toLowerCase() === fabricParam);
+    }
+
+    if (searchParam) {
+      const exact = filtered.filter(p => String(p?.name || '').toLowerCase() === searchParam);
+      filtered = exact.length > 0 ? exact : filtered.filter(p => String(p?.name || '').toLowerCase().includes(searchParam));
+    }
+
+    // Apply sidebar filters
     if (filters?.priceRange?.length > 0) {
       filtered = filtered?.filter(product => {
         return filters?.priceRange?.some(range => {
@@ -319,7 +336,7 @@ const ProductCollectionGrid = () => {
     }
 
     setFilteredProducts(filtered);
-  }, [products, filters, currentSort]);
+  }, [products, filters, currentSort, genderParam, categoryParam, fabricParam, searchParam]);
 
   // Handle filter changes
   const handleFilterChange = (filterType, newValue) => {
@@ -359,9 +376,9 @@ const ProductCollectionGrid = () => {
       image: variant?.mainImage || product?.image,
       price: variant?.salePrice || variant?.price || product?.salePrice || product?.price, // Use salePrice
       originalPrice: variant?.originalPrice || product?.originalPrice,
-      variant: variant?.color || variant?.weight || 'Default',
+      variant: variant?.size || variant?.weight || 'Default',
       variantId: variant?.id,
-      variantColor: variant?.color,
+      // do not track color for size variants
       category: product?.category,
       brand: product?.brand,
       stock: variant?.stock ?? product?.stockQuantity
@@ -398,9 +415,9 @@ const ProductCollectionGrid = () => {
   ];
 
   // Generate page title based on URL params
-  const categoryParam = searchParams?.get('category')?.replace(/-/g, ' ')?.replace(/\b\w/g, l => l?.toUpperCase());
-  const fabricParam = searchParams?.get('fabric')?.replace(/-/g, ' ')?.replace(/\b\w/g, l => l?.toUpperCase());
-  const categoryTitle = fabricParam ? `${fabricParam} Sarees` : categoryParam || 'All Products';
+  const displayCategory = searchParams?.get('category')?.replace(/-/g, ' ')?.replace(/\b\w/g, l => l?.toUpperCase());
+  const displayFabric = searchParams?.get('fabric')?.replace(/-/g, ' ')?.replace(/\b\w/g, l => l?.toUpperCase());
+  const categoryTitle = displayFabric ? `${displayFabric} Sarees` : displayCategory || 'All Products';
 
   return (
     <div className="min-h-screen bg-background">

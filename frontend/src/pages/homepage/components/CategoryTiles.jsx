@@ -157,14 +157,14 @@ const CategoryTiles = () => {
           </p>
         </div>
 
-        {/* Category Row (single horizontal scrollable row) */}
-        <div className="overflow-x-auto -mx-4 px-4">
-          <div className="flex space-x-4 lg:space-x-6 py-2">
+        {/* Category Row (single horizontal scrollable row with 4 visible on mobile) */}
+        <div className="overflow-x-auto pb-4 scrollbar-hide">
+          <div className="flex flex-nowrap space-x-2 sm:space-x-4 lg:space-x-6 py-2 min-w-max md:min-w-0 md:grid md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 md:space-x-0 md:gap-4 lg:gap-6">
             {categories?.map((category) => (
               <Link
                 key={category?.id}
                 to={category?.link}
-                className="group relative bg-card border border-border rounded-xl overflow-hidden hover:shadow-warm-lg transition-all duration-300 hover:-translate-y-1 flex-shrink-0 w-40 sm:w-48 md:w-56"
+                className="group relative bg-card border border-border rounded-lg overflow-hidden hover:shadow-warm-lg transition-all duration-300 hover:-translate-y-1 flex-shrink-0 w-[22vw] min-w-[80px] sm:w-48 md:w-auto"
               >
               {/* Category Image */}
               <div className="aspect-square overflow-hidden">

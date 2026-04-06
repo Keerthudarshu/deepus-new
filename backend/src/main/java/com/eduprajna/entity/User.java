@@ -35,6 +35,8 @@ public class User {
     @Column(name = "total_orders", nullable = false)
     private Integer totalOrders = 0;
 
+    @Column(name = "return_count", nullable = false)
+    private Integer returnCount = 0;
     
     @Column(name = "loyalty_points", nullable = false)
     private Integer loyaltyPoints = 0;
@@ -121,7 +123,11 @@ public class User {
         this.updatedAt = OffsetDateTime.now();
     }
 
-   
+    public Integer getReturnCount() { return returnCount; }
+    public void setReturnCount(Integer returnCount) { 
+        this.returnCount = returnCount;
+        this.updatedAt = OffsetDateTime.now();
+    }
 
     public Integer getLoyaltyPoints() { return loyaltyPoints; }
     public void setLoyaltyPoints(Integer loyaltyPoints) { 
@@ -154,6 +160,10 @@ public class User {
         this.updatedAt = OffsetDateTime.now();
     }
 
+    public void incrementReturnCount() {
+        this.returnCount++;
+        this.updatedAt = OffsetDateTime.now();
+    }
 
     public void addLoyaltyPoints(Integer points) {
         this.loyaltyPoints += points;

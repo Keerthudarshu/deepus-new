@@ -28,6 +28,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.eduprajna.entity.Product;
 import com.eduprajna.entity.ProductVariant;
+import com.eduprajna.entity.Gender;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.eduprajna.service.ProductService;
@@ -45,8 +46,27 @@ public class ProductController {
     private StorageService storageService;
 
     @GetMapping
-    public ResponseEntity<List<Product>> getAll() {
+    public ResponseEntity<List<Product>> getAll(@RequestParam(required = false) String gender) {
+        if (gender != null && !gender.isEmpty()) {
+            try {
+                Gender genderEnum = Gender.fromString(gender);
+                return ResponseEntity.ok(productService.getActiveByGender(genderEnum));
+            } catch (IllegalArgumentException e) {
+                return ResponseEntity.badRequest().build();
+            }
+        }
         return ResponseEntity.ok(productService.getAll());
+    }
+
+    // Metadata for building valid dropdowns in the admin panel
+    @GetMapping("/metadata")
+    public ResponseEntity<Map<String, Object>> getMetadata(@RequestParam String gender) {
+        Gender g = Gender.fromString(gender);
+        Map<String, Object> meta = new HashMap<>();
+        meta.put("categories", productService.getAllowedCategories(g));
+        meta.put("subcategories", productService.getAllowedSubcategories());
+        meta.put("fabrics", productService.getAllowedFabrics(g));
+        return ResponseEntity.ok(meta);
     }
 
     @GetMapping("/{id}")
@@ -62,6 +82,27 @@ public class ProductController {
             @RequestPart("product") Product p,
             @RequestParam(required = false) Map<String, MultipartFile> allFiles,
             @RequestPart(value = "variants", required = false) String variantsJson) throws IOException {
+        // Handle product-level images
+        if (allFiles != null) {
+            MultipartFile mainImage = allFiles.get("mainImage");
+            MultipartFile subImage1 = allFiles.get("subImage1");
+            MultipartFile subImage2 = allFiles.get("subImage2");
+            MultipartFile subImage3 = allFiles.get("subImage3");
+
+            if (mainImage != null && !mainImage.isEmpty()) {
+                p.setMainImage(storageService.store(mainImage));
+            }
+            if (subImage1 != null && !subImage1.isEmpty()) {
+                p.setSubImage1(storageService.store(subImage1));
+            }
+            if (subImage2 != null && !subImage2.isEmpty()) {
+                p.setSubImage2(storageService.store(subImage2));
+            }
+            if (subImage3 != null && !subImage3.isEmpty()) {
+                p.setSubImage3(storageService.store(subImage3));
+            }
+        }
+
         // Handle variants if provided
         if (variantsJson != null && !variantsJson.isBlank()) {
             List<ProductVariant> variants = new ObjectMapper().readValue(variantsJson,
@@ -69,26 +110,6 @@ public class ProductController {
                     });
             for (int i = 0; i < variants.size(); i++) {
                 ProductVariant variant = variants.get(i);
-
-                if (allFiles != null) {
-                    MultipartFile variantMainImage = allFiles.get("variant_" + i + "_mainImage");
-                    MultipartFile variantSubImage1 = allFiles.get("variant_" + i + "_subImage1");
-                    MultipartFile variantSubImage2 = allFiles.get("variant_" + i + "_subImage2");
-                    MultipartFile variantSubImage3 = allFiles.get("variant_" + i + "_subImage3");
-
-                    if (variantMainImage != null && !variantMainImage.isEmpty()) {
-                        variant.setMainImage(storageService.store(variantMainImage));
-                    }
-                    if (variantSubImage1 != null && !variantSubImage1.isEmpty()) {
-                        variant.setSubImage1(storageService.store(variantSubImage1));
-                    }
-                    if (variantSubImage2 != null && !variantSubImage2.isEmpty()) {
-                        variant.setSubImage2(storageService.store(variantSubImage2));
-                    }
-                    if (variantSubImage3 != null && !variantSubImage3.isEmpty()) {
-                        variant.setSubImage3(storageService.store(variantSubImage3));
-                    }
-                }
 
                 p.addVariant(variant);
             }
@@ -158,6 +179,27 @@ public class ProductController {
             @RequestPart(value = "variants", required = false) String variantsJson) throws IOException {
         p.setId(id);
 
+        // Update product-level images if provided
+        if (allFiles != null) {
+            MultipartFile mainImage = allFiles.get("mainImage");
+            MultipartFile subImage1 = allFiles.get("subImage1");
+            MultipartFile subImage2 = allFiles.get("subImage2");
+            MultipartFile subImage3 = allFiles.get("subImage3");
+
+            if (mainImage != null && !mainImage.isEmpty()) {
+                p.setMainImage(storageService.store(mainImage));
+            }
+            if (subImage1 != null && !subImage1.isEmpty()) {
+                p.setSubImage1(storageService.store(subImage1));
+            }
+            if (subImage2 != null && !subImage2.isEmpty()) {
+                p.setSubImage2(storageService.store(subImage2));
+            }
+            if (subImage3 != null && !subImage3.isEmpty()) {
+                p.setSubImage3(storageService.store(subImage3));
+            }
+        }
+
         // Handle variants if provided
         if (variantsJson != null && !variantsJson.isBlank()) {
             List<ProductVariant> variants = new ObjectMapper().readValue(variantsJson,
@@ -170,26 +212,6 @@ public class ProductController {
             for (int i = 0; i < variants.size(); i++) {
                 ProductVariant variant = variants.get(i);
 
-                if (allFiles != null) {
-                    MultipartFile variantMainImage = allFiles.get("variant_" + i + "_mainImage");
-                    MultipartFile variantSubImage1 = allFiles.get("variant_" + i + "_subImage1");
-                    MultipartFile variantSubImage2 = allFiles.get("variant_" + i + "_subImage2");
-                    MultipartFile variantSubImage3 = allFiles.get("variant_" + i + "_subImage3");
-
-                    if (variantMainImage != null && !variantMainImage.isEmpty()) {
-                        variant.setMainImage(storageService.store(variantMainImage));
-                    }
-                    if (variantSubImage1 != null && !variantSubImage1.isEmpty()) {
-                        variant.setSubImage1(storageService.store(variantSubImage1));
-                    }
-                    if (variantSubImage2 != null && !variantSubImage2.isEmpty()) {
-                        variant.setSubImage2(storageService.store(variantSubImage2));
-                    }
-                    if (variantSubImage3 != null && !variantSubImage3.isEmpty()) {
-                        variant.setSubImage3(storageService.store(variantSubImage3));
-                    }
-                }
-
                 p.addVariant(variant);
             }
         }
@@ -199,32 +221,25 @@ public class ProductController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
-        // Load product to delete variant images before deleting DB row
+        // Load product to delete product-level images before deleting DB row
         try {
             Product existing = productService.getById(id);
-            if (existing != null && existing.getVariants() != null) {
-                for (com.eduprajna.entity.ProductVariant variant : existing.getVariants()) {
-                    // Delete all variant images
-                    if (variant.getMainImage() != null) {
-                        String filename = storageService.extractFilenameFromUrl(variant.getMainImage());
-                        if (filename != null)
-                            storageService.delete(filename);
-                    }
-                    if (variant.getSubImage1() != null) {
-                        String filename = storageService.extractFilenameFromUrl(variant.getSubImage1());
-                        if (filename != null)
-                            storageService.delete(filename);
-                    }
-                    if (variant.getSubImage2() != null) {
-                        String filename = storageService.extractFilenameFromUrl(variant.getSubImage2());
-                        if (filename != null)
-                            storageService.delete(filename);
-                    }
-                    if (variant.getSubImage3() != null) {
-                        String filename = storageService.extractFilenameFromUrl(variant.getSubImage3());
-                        if (filename != null)
-                            storageService.delete(filename);
-                    }
+            if (existing != null) {
+                if (existing.getMainImage() != null) {
+                    String filename = storageService.extractFilenameFromUrl(existing.getMainImage());
+                    if (filename != null) storageService.delete(filename);
+                }
+                if (existing.getSubImage1() != null) {
+                    String filename = storageService.extractFilenameFromUrl(existing.getSubImage1());
+                    if (filename != null) storageService.delete(filename);
+                }
+                if (existing.getSubImage2() != null) {
+                    String filename = storageService.extractFilenameFromUrl(existing.getSubImage2());
+                    if (filename != null) storageService.delete(filename);
+                }
+                if (existing.getSubImage3() != null) {
+                    String filename = storageService.extractFilenameFromUrl(existing.getSubImage3());
+                    if (filename != null) storageService.delete(filename);
                 }
             }
         } catch (Exception ignored) {

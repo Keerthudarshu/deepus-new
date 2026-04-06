@@ -30,6 +30,7 @@ public class PublicProductController {
     @GetMapping
     public ResponseEntity<List<Product>> getAllProducts(
             @RequestParam(required = false) String category,
+            @RequestParam(required = false) String gender,
             @RequestParam(required = false) String search,
             @RequestParam(required = false) String sort,
             @RequestParam(required = false) Boolean featured,
@@ -40,6 +41,18 @@ public class PublicProductController {
         List<Product> products = productService.getAll().stream()
                 .filter(p -> p.getIsActive() != null && p.getIsActive()) // Only active products
                 .collect(Collectors.toList());
+
+        // Apply gender filter
+        if (gender != null && !gender.trim().isEmpty()) {
+            try {
+                com.eduprajna.entity.Gender genderEnum = com.eduprajna.entity.Gender.fromString(gender);
+                products = products.stream()
+                        .filter(p -> p.getGender() == genderEnum)
+                        .collect(Collectors.toList());
+            } catch (IllegalArgumentException e) {
+                // Ignore invalid gender parameter or return empty list
+            }
+        }
 
         // Apply category filter
         if (category != null && !category.trim().isEmpty()) {

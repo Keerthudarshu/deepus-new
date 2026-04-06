@@ -8,6 +8,7 @@ import com.eduprajna.entity.ProductVariant;
  * Data Transfer Object for OrderItem entity
  * Prevents circular references and lazy loading issues in JSON serialization
  */
+
 public class OrderItemDTO {
     private Long id;
     private Long productId;
@@ -18,6 +19,7 @@ public class OrderItemDTO {
     private Double price; // Price at time of order
     private Long variantId; // ID of the selected variant
     private String variantName; // Name of the selected variant
+    private String size; // Size of the product/variant
 
     // Default constructor
     public OrderItemDTO() {}
@@ -29,47 +31,21 @@ public class OrderItemDTO {
         this.price = orderItem.getPrice();
         this.variantId = orderItem.getVariantId();
         this.variantName = orderItem.getVariantName();
-        
+        this.size = orderItem.getSize();
         // Handle product information safely
         if (orderItem.getProduct() != null) {
             Product product = orderItem.getProduct();
             this.productId = product.getId();
             this.productName = product.getName();
-
-            // Prefer the selected variant's image; fall back to product image
-            String imageUrl = product.getImageUrl();
-            if (orderItem.getVariantId() != null && product.getVariants() != null) {
-                ProductVariant variant = product.getVariants().stream()
-                    .filter(v -> v.getId() != null && v.getId().equals(orderItem.getVariantId()))
-                    .findFirst()
-                    .orElse(null);
-                if (variant != null) {
-                    String variantImage = firstNonEmpty(
-                        variant.getMainImage(),
-                        variant.getSubImage1(),
-                        variant.getSubImage2(),
-                        variant.getSubImage3()
-                    );
-                    if (variantImage != null && !variantImage.isBlank()) {
-                        imageUrl = variantImage;
-                    }
-                }
-            }
-            this.productImage = imageUrl;
-
+            // Use product-level images only (main -> sub1 -> sub2 -> sub3)
+            this.productImage = product.getImageUrl();
             this.productPrice = product.getPrice() != null ? product.getPrice().doubleValue() : 0.0;
         }
     }
+    public String getSize() { return size; }
+    public void setSize(String size) { this.size = size; }
 
-    private String firstNonEmpty(String... candidates) {
-        if (candidates == null) return null;
-        for (String candidate : candidates) {
-            if (candidate != null && !candidate.isBlank()) {
-                return candidate;
-            }
-        }
-        return null;
-    }
+    // Variant-level images removed; helper no longer required
 
     // Getters and Setters
     public Long getId() { return id; }

@@ -93,15 +93,15 @@ const FAQ = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <Helmet>
-        <title>Frequently Asked Questions - AVIRA UDUPU</title>
-        <meta name="description" content="Find answers to common questions about orders, shipping, returns, payments, and product care at AVIRA UDUPU." />
+        <title>Frequently Asked Questions - Deepus</title>
+        <meta name="description" content="Find answers to common questions about orders, shipping, returns, payments, and product care at Deepus." />
       </Helmet>
 
       <Header />
 
       <main className="flex-1 bg-gradient-to-br from-slate-50 to-white">
         {/* Page Header */}
-        <div className="bg-gradient-to-r from-primary to-blue-900 text-white py-16 px-4">
+        <div className="bg-gradient-to-r from-primary to-secondary text-white py-16 px-4">
           <div className="max-w-4xl mx-auto text-center">
             <h1 className="text-4xl md:text-5xl font-playfair font-bold mb-4">
               Frequently Asked Questions
@@ -164,7 +164,7 @@ const FAQ = () => {
         </div>
 
         {/* Contact Section */}
-        <div className="bg-gradient-to-r from-primary to-blue-900 text-white py-12 px-4">
+        <div className="bg-gradient-to-r from-primary to-secondary text-white py-12 px-4">
           <div className="max-w-4xl mx-auto text-center">
             <h3 className="text-2xl font-playfair font-bold mb-4">
               Still Have Questions?

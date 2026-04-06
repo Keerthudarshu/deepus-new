@@ -20,11 +20,14 @@ import AdminPanel from './pages/admin-panel';
 import AdminDashboard from './pages/admin-dashboard';
 import NotFound from './pages/NotFound';
 import AboutUs from './pages/about-us';
+import OrderTracking from './pages/order-tracking';
+import ReturnRequest from './pages/return-request';
 
 // Policy and Information Pages
 import FAQ from './pages/faq';
 import Shipping from './pages/shipping';
 import ReturnPolicy from './pages/return-policy';
+import PaymentPolicy from './pages/payment-policy';
 import Terms from './pages/terms';
 import Privacy from './pages/privacy';
 import CookiePolicy from './pages/cookie-policy';
@@ -115,11 +118,15 @@ function App() {
                     </ProtectedAdminRoute>
                   } 
                 />
-                
-                {/* Policy and Information Pages */}
+                                {/* Order Tracking */}
+                <Route path="/order-tracking/:orderId" element={<OrderTracking />} />
+                {/* Return Request */}
+                <Route path="/order-return/:orderId" element={<ReturnRequest />} />
+                                {/* Policy and Information Pages */}
                 <Route path="/faq" element={<FAQ />} />
                 <Route path="/shipping" element={<Shipping />} />
                 <Route path="/return-policy" element={<ReturnPolicy />} />
+                <Route path="/payment-policy" element={<PaymentPolicy />} />
                 <Route path="/terms" element={<Terms />} />
                 <Route path="/privacy" element={<Privacy />} />
                 <Route path="/cookie-policy" element={<CookiePolicy />} />

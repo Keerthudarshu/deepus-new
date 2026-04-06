@@ -13,7 +13,7 @@ const Blogs = () => {
       title: 'Trending Festive Saree Styles for 2025',
       excerpt: 'Discover the latest saree trends that are making waves this festive season. From contemporary designs to traditional classics, we\'ve got you covered.',
       date: 'December 03, 2025',
-      author: 'AVIRA UDUPU Team',
+      author: 'Deepus Team',
       image: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600&h=400&fit=crop',
       category: 'Fashion Trends',
       readTime: '5 min read'
@@ -23,7 +23,7 @@ const Blogs = () => {
       title: 'How to Identify Authentic Handloom Sarees',
       excerpt: 'Learn the key indicators of genuine handloom craftsmanship and distinguish authentic sarees from machine-made replicas.',
       date: 'November 28, 2025',
-      author: 'AVIRA UDUPU Team',
+      author: 'Deepus Team',
       image: 'https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=600&h=400&fit=crop',
       category: 'Saree Guide',
       readTime: '7 min read'
@@ -33,7 +33,7 @@ const Blogs = () => {
       title: 'Bridal Saree Selection Guide',
       excerpt: 'Everything you need to know to choose the perfect bridal saree that complements your skin tone, body type, and wedding theme.',
       date: 'November 20, 2025',
-      author: 'AVIRA UDUPU Team',
+      author: 'Deepus Team',
       image: 'https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=600&h=400&fit=crop',
       category: 'Bridal',
       readTime: '8 min read'
@@ -43,7 +43,7 @@ const Blogs = () => {
       title: 'The Art of Saree Draping: 5 Regional Styles',
       excerpt: 'Explore five beautiful regional draping styles from different parts of India and learn how to master them.',
       date: 'November 15, 2025',
-      author: 'AVIRA UDUPU Team',
+      author: 'Deepus Team',
       image: 'https://images.unsplash.com/photo-1617627231000-5b5a146ff323?w=600&h=400&fit=crop',
       category: 'Styling Tips',
       readTime: '6 min read'
@@ -53,7 +53,7 @@ const Blogs = () => {
       title: 'Caring for Your Silk Sarees: Expert Tips',
       excerpt: 'Preserve the beauty and longevity of your precious silk sarees with these professional care techniques.',
       date: 'November 10, 2025',
-      author: 'AVIRA UDUPU Team',
+      author: 'Deepus Team',
       image: 'https://images.unsplash.com/photo-1583391733981-e8c9e2240e97?w=600&h=400&fit=crop',
       category: 'Saree Care',
       readTime: '4 min read'
@@ -63,7 +63,7 @@ const Blogs = () => {
       title: 'The History and Evolution of Banarasi Weaves',
       excerpt: 'Journey through centuries of craftsmanship and discover the fascinating evolution of Banarasi silk sarees.',
       date: 'November 05, 2025',
-      author: 'AVIRA UDUPU Team',
+      author: 'Deepus Team',
       image: 'https://images.unsplash.com/photo-1617627231465-3064f75fd2b7?w=600&h=400&fit=crop',
       category: 'Heritage',
       readTime: '9 min read'
@@ -83,15 +83,15 @@ const Blogs = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <Helmet>
-        <title>Blog - AVIRA UDUPU</title>
-        <meta name="description" content="Discover style tips, saree guides, and fashion insights from AVIRA UDUPU." />
+        <title>Blog - Deepus</title>
+        <meta name="description" content="Discover style tips, saree guides, and fashion insights from Deepus." />
       </Helmet>
 
       <Header />
 
       <main className="flex-1 bg-gradient-to-br from-slate-50 to-white">
         {/* Page Header */}
-        <div className="bg-gradient-to-r from-primary to-blue-900 text-white py-16 px-4">
+        <div className="bg-gradient-to-r from-primary to-secondary text-white py-16 px-4\">
           <div className="max-w-6xl mx-auto text-center">
             <h1 className="text-4xl md:text-5xl font-playfair font-bold mb-4">
               AVIRA Stories
@@ -178,7 +178,7 @@ const Blogs = () => {
         </div>
 
         {/* Newsletter Section */}
-        <div className="bg-gradient-to-r from-primary to-blue-900 text-white py-16 px-4">
+        <div className="bg-gradient-to-r from-primary to-secondary text-white py-16 px-4">
           <div className="max-w-4xl mx-auto text-center">
             <h3 className="text-2xl font-playfair font-bold mb-4">
               Stay Updated with Our Latest Stories

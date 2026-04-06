@@ -45,6 +45,24 @@ public class Order {
     @Column(nullable = false)
     private String status = "pending";
 
+    @Column(name = "status_updated_at")
+    private OffsetDateTime statusUpdatedAt;
+
+    @Column(name = "delivered_at")
+    private OffsetDateTime deliveredAt;
+
+    @Column(name = "return_rejected", nullable = false)
+    private Boolean returnRejected = false;
+
+    @Column(name = "replacement_order_id")
+    private Long replacementOrderId;
+
+    @Column(name = "refund_status")
+    private String refundStatus; // PENDING, PROCESSING, COMPLETED, FAILED
+
+    @Column(name = "refund_amount")
+    private Double refundAmount;
+
     // Razorpay integration fields
     @Column(name = "razorpay_order_id")
     private String razorpayOrderId;
@@ -81,6 +99,18 @@ public class Order {
     public void setPaymentMethod(String paymentMethod) { this.paymentMethod = paymentMethod; }
     public String getStatus() { return status; }
     public void setStatus(String status) { this.status = status; }
+    public OffsetDateTime getStatusUpdatedAt() { return statusUpdatedAt; }
+    public void setStatusUpdatedAt(OffsetDateTime statusUpdatedAt) { this.statusUpdatedAt = statusUpdatedAt; }
+    public OffsetDateTime getDeliveredAt() { return deliveredAt; }
+    public void setDeliveredAt(OffsetDateTime deliveredAt) { this.deliveredAt = deliveredAt; }
+    public Boolean getReturnRejected() { return returnRejected; }
+    public void setReturnRejected(Boolean returnRejected) { this.returnRejected = returnRejected; }
+    public Long getReplacementOrderId() { return replacementOrderId; }
+    public void setReplacementOrderId(Long replacementOrderId) { this.replacementOrderId = replacementOrderId; }
+    public String getRefundStatus() { return refundStatus; }
+    public void setRefundStatus(String refundStatus) { this.refundStatus = refundStatus; }
+    public Double getRefundAmount() { return refundAmount; }
+    public void setRefundAmount(Double refundAmount) { this.refundAmount = refundAmount; }
     public String getRazorpayOrderId() { return razorpayOrderId; }
     public void setRazorpayOrderId(String razorpayOrderId) { this.razorpayOrderId = razorpayOrderId; }
     public String getRazorpayPaymentId() { return razorpayPaymentId; }

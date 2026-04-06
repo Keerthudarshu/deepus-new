@@ -22,7 +22,7 @@ const Careers = () => {
       location: 'Bangalore, India',
       type: 'Full-time',
       experience: '2-4 years',
-      description: 'Lead our digital marketing efforts to drive growth and brand awareness for our premium saree collections.'
+      description: 'Lead our digital marketing efforts to drive growth and brand awareness for our Premium Kidswear Collections.'
     },
     {
       id: 3,
@@ -80,15 +80,15 @@ const Careers = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <Helmet>
-        <title>Careers - AVIRA UDUPU</title>
-        <meta name="description" content="Join our passionate team at AVIRA UDUPU and help preserve India's handloom heritage." />
+        <title>Careers - Deepus</title>
+        <meta name="description" content="Join our passionate team at Deepus and help preserve India's handloom heritage." />
       </Helmet>
 
       <Header />
 
       <main className="flex-1 bg-gradient-to-br from-slate-50 to-white">
         {/* Hero Section */}
-        <div className="bg-gradient-to-r from-primary to-blue-900 text-white py-20 px-4">
+        <div className="bg-gradient-to-r from-primary to-secondary text-white py-20 px-4">
           <div className="max-w-4xl mx-auto text-center">
             <h1 className="text-4xl md:text-5xl font-playfair font-bold mb-6">
               Join Our Team
@@ -118,7 +118,7 @@ const Careers = () => {
                 Our Culture
               </h2>
               <p className="text-royal-blue max-w-2xl mx-auto">
-                At AVIRA UDUPU, we believe in fostering creativity, collaboration, and continuous learning
+                At Deepus, we believe in fostering creativity, collaboration, and continuous learning
               </p>
             </div>
 
@@ -157,7 +157,7 @@ const Careers = () => {
         </div>
 
         {/* Benefits */}
-        <div className="py-16 px-4 bg-gradient-to-br from-blue-50 to-white">
+        <div className="py-16 px-4 bg-gradient-to-br from-purple-50 to-white">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-12">
               <h2 className="text-3xl font-playfair font-bold text-primary mb-4">
@@ -221,7 +221,7 @@ const Careers = () => {
                       </div>
                     </div>
                     <div>
-                      <button className="px-6 py-3 bg-gradient-to-r from-primary to-blue-900 text-white font-semibold rounded-lg hover:from-blue-900 hover:to-primary transition-all duration-300 shadow-lg">
+                      <button className="px-6 py-3 bg-gradient-to-r from-primary to-secondary text-white font-semibold rounded-lg hover:from-secondary hover:to-primary transition-all duration-300 shadow-lg">
                         Apply Now
                       </button>
                     </div>
@@ -233,7 +233,7 @@ const Careers = () => {
         </div>
 
         {/* CTA Section */}
-        <div className="py-16 px-4 bg-gradient-to-r from-primary to-blue-900 text-white">
+        <div className="py-16 px-4 bg-gradient-to-r from-primary to-secondary text-white">
           <div className="max-w-4xl mx-auto text-center">
             <h2 className="text-3xl font-playfair font-bold mb-4">
               Don't See Your Role?

@@ -24,9 +24,9 @@ module.exports = {
         background: "#ffffff",
         foreground: "#001a4d",
         'royal-blue': {
-          DEFAULT: "#001a4d",
-          light: "#0033a0",
-          lighter: "#004db8",
+          DEFAULT: "#31286C",
+          light: "#4a3d8a",
+          lighter: "#5c51a0",
         },
         'gold': {
           50: "#fefdf8",
@@ -43,10 +43,10 @@ module.exports = {
         },
         primary: {
           DEFAULT: "#d4af37", // gold
-          foreground: "#001a4d",
+          foreground: "#31286C",
         },
         secondary: {
-          DEFAULT: "#001a4d", // royal blue
+          DEFAULT: "#31286C", // deep purple
           foreground: "#ffffff",
         },
         destructive: {
@@ -59,15 +59,15 @@ module.exports = {
         },
         accent: {
           DEFAULT: "#d4af37", // gold
-          foreground: "#001a4d",
+          foreground: "#31286C",
         },
         popover: {
           DEFAULT: "#ffffff",
-          foreground: "#001a4d",
+          foreground: "#31286C",
         },
         card: {
           DEFAULT: "#ffffff",
-          foreground: "#001a4d",
+          foreground: "#31286C",
         },
         success: {
           DEFAULT: "#16a34a",

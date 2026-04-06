@@ -1,12 +1,57 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import menuData from '../../data/menuData.json';
+import { boysCategories, girlsCategories } from '../../data/navigationData';
 
 const MegaMenu = ({ isOpen, onClose, activeMenu = 'new-arrivals' }) => {
 
   if (!isOpen) return null;
 
-  // Find the active menu data
+  // For Boys and Girls, render simple list; otherwise use menuData
+  if (activeMenu === 'boys' || activeMenu === 'girls') {
+    const categories = activeMenu === 'boys' ? boysCategories : girlsCategories;
+    const title = activeMenu === 'boys' ? 'Boys Collection' : 'Girls Collection';
+
+    return (
+      <>
+        {/* Mobile Overlay */}
+        <div 
+          className="fixed inset-0 bg-black/50 z-[1001] lg:hidden"
+          onClick={onClose}
+        />
+        {/* Mega Menu Content */}
+        <div className="absolute top-full left-0 w-full bg-white shadow-2xl border-t-4 border-gold z-[1002] max-h-[80vh] overflow-y-auto">
+          <div className="container mx-auto px-6 py-8">
+            {/* Menu Title */}
+            <div className="mb-6">
+              <h2 className="text-2xl font-bold text-royal-blue font-serif border-b-2 border-gold inline-block pb-2">
+                {title}
+              </h2>
+            </div>
+            
+            {/* Menu Content - Grid of categories */}
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+              {categories.map((category, index) => (
+                <Link
+                  key={index}
+                  to={`/product-collection-grid?category=${encodeURIComponent(category)}&gender=${activeMenu === 'boys' ? 'BOY' : 'GIRL'}`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onClose();
+                  }}
+                  className="text-sm text-royal-blue hover:text-primary hover:bg-yellow-50 px-3 py-2 rounded transition-colors duration-200 font-serif font-medium"
+                >
+                  {category}
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  // Find the active menu data from menuData for other items
   const currentMenuData = menuData.mainMenuItems.find(item => item.id === activeMenu);
   
   if (!currentMenuData) return null;
@@ -87,7 +132,7 @@ const MegaMenu = ({ isOpen, onClose, activeMenu = 'new-arrivals' }) => {
                   ✨ Exclusive Collection
                 </h4>
                 <p className="font-serif text-blue-800">
-                  Discover our handpicked premium saree collection
+                  Discover our handpicked Premium Kidswear Collection
                 </p>
               </div>
               <Link

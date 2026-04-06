@@ -13,6 +13,7 @@ const OrderManagement = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [processingInvoice, setProcessingInvoice] = useState(null);
+  const [selectedOrder, setSelectedOrder] = useState(null);
 
   useEffect(() => {
     loadOrders();
@@ -89,7 +90,7 @@ const OrderManagement = () => {
     try {
       // Enhanced company settings
       const settings = {
-        siteName: "Avira Udupu",
+        siteName: "Deepus",
         companyAddress: "Natural & Organic Products Hub, Bangalore, India",
         companyPhone: "+91 9845651468",
         companyEmail: "info@neenusnatural.com"
@@ -98,8 +99,8 @@ const OrderManagement = () => {
       // Enhanced customer data mapping with better fallbacks
       const customer = {
         name: order.shipping?.name || order.customerName || order.user?.name || 'Valued Customer',
-        email: order.customerEmail || order.user?.email || order.shipping?.email || 'N/A',
-        phone: order.shipping?.phone || order.customerPhone || order.user?.phone || 'N/A'
+        email: order.customerEmail || order.user?.email || order.shipping?.email || '-',
+        phone: order.shipping?.phone || order.customerPhone || order.user?.phone || '-'
       };
       
       // Enhanced order data with proper formatting matching backend structure
@@ -120,9 +121,9 @@ const OrderManagement = () => {
           name: customer.name,
           phone: customer.phone,
           street: 'Address not provided',
-          city: 'N/A',
-          state: 'N/A',
-          pincode: 'N/A'
+          city: '-',
+          state: '-',
+          pincode: '-'
         }
       };
       
@@ -141,7 +142,7 @@ const OrderManagement = () => {
     try {
       // Enhanced company settings
       const settings = {
-        siteName: "Avira Udupu",
+        siteName: "Deepus",
         companyAddress: "Natural & Organic Products Hub, Bangalore, India",
         companyPhone: "+91 9845651468",
         companyEmail: "info@neenusnatural.com"
@@ -150,8 +151,8 @@ const OrderManagement = () => {
       // Enhanced customer data mapping with better fallbacks
       const customer = {
         name: order.shipping?.name || order.customerName || order.user?.name || 'Valued Customer',
-        email: order.customerEmail || order.user?.email || order.shipping?.email || 'N/A',
-        phone: order.shipping?.phone || order.customerPhone || order.user?.phone || 'N/A'
+        email: order.customerEmail || order.user?.email || order.shipping?.email || '-',
+        phone: order.shipping?.phone || order.customerPhone || order.user?.phone || '-'
       };
       
       // Enhanced order data with proper formatting matching backend structure
@@ -172,9 +173,9 @@ const OrderManagement = () => {
           name: customer.name,
           phone: customer.phone,
           street: 'Address not provided',
-          city: 'N/A',
-          state: 'N/A',
-          pincode: 'N/A'
+          city: '-',
+          state: '-',
+          pincode: '-'
         }
       };
       
@@ -302,17 +303,17 @@ const OrderManagement = () => {
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div>
                       <div className="text-sm font-medium text-foreground">
-                        {order.shipping?.name || order.user?.name || 'N/A'}
+                        {order.shipping?.name || order.user?.name || 'Customer'}
                       </div>
                       <div className="text-sm text-muted-foreground">
-                        {order.user?.email || 'N/A'}
+                        {order.user?.email || '-'}
                       </div>
                     </div>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div className="text-sm font-medium text-foreground">₹{order.total?.toFixed(2) || '0.00'}</div>
                     <div className="text-sm text-muted-foreground capitalize">
-                      {order.paymentMethod || 'N/A'}
+                      {order.paymentMethod || 'Not specified'}
                     </div>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
@@ -322,10 +323,17 @@ const OrderManagement = () => {
                     </div>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-muted-foreground">
-                    {order.createdAt ? new Date(order.createdAt).toLocaleDateString() : 'N/A'}
+                    {order.createdAt ? new Date(order.createdAt).toLocaleDateString() : '-'}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div className="flex items-center space-x-2">
+                      <button
+                        onClick={() => setSelectedOrder(order)}
+                        className="p-1 text-primary hover:text-primary/80 border border-primary rounded"
+                        title="View Details"
+                      >
+                        <Eye className="w-4 h-4" />
+                      </button>
                       <select
                         value={order.status}
                         onChange={(e) => updateOrderStatus(order.id, e.target.value)}
@@ -371,6 +379,39 @@ const OrderManagement = () => {
                       </button>
                     </div>
                   </td>
+                      {/* Order Details Modal */}
+                      {selectedOrder && (
+                        <div className="fixed inset-0 bg-black bg-opacity-30 flex items-center justify-center z-50">
+                          <div className="bg-white rounded-lg shadow-lg p-8 max-w-2xl w-full relative overflow-y-auto max-h-[90vh]">
+                            <button
+                              className="absolute top-2 right-2 text-gray-500 hover:text-gray-700 text-2xl"
+                              onClick={() => setSelectedOrder(null)}
+                            >
+                              &times;
+                            </button>
+                            <h2 className="text-xl font-bold mb-4">Order #{selectedOrder.id} Details</h2>
+                            <div className="mb-2"><b>Customer:</b> {selectedOrder.shipping?.name || selectedOrder.user?.name || selectedOrder.customerName || '-'}</div>
+                            <div className="mb-2"><b>User Email:</b> {selectedOrder.userEmail || '-'}</div>
+                            <div className="mb-2"><b>Phone:</b> {selectedOrder.shipping?.phone || selectedOrder.user?.phone || selectedOrder.customerPhone || '-'}</div>
+                            <div className="mb-2"><b>Status:</b> {selectedOrder.status}</div>
+                            <div className="mb-2"><b>Total:</b> ₹{selectedOrder.total?.toFixed(2) || '0.00'}</div>
+                            <div className="mb-2"><b>Payment Method:</b> {selectedOrder.paymentMethod}</div>
+                            <div className="mb-2"><b>Date:</b> {selectedOrder.createdAt ? new Date(selectedOrder.createdAt).toLocaleString() : '-'}</div>
+                            <div className="mb-2"><b>Shipping:</b> {selectedOrder.shipping ? `${selectedOrder.shipping.street || ''}, ${selectedOrder.shipping.city || ''}, ${selectedOrder.shipping.state || ''}, ${selectedOrder.shipping.pincode || ''}` : '-'}</div>
+                            <div className="mb-2"><b>Refund Status:</b> {selectedOrder.refundStatus || '-'}</div>
+                            <div className="mb-2"><b>Items:</b>
+                              <ul className="list-disc ml-6">
+                                {(selectedOrder.items || selectedOrder.orderItems || []).map(item => (
+                                  <li key={item.id}>
+                                    {item.productName || item.name} x {item.quantity} (₹{item.price})
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                            {/* Add more fields as needed */}
+                          </div>
+                        </div>
+                      )}
                 </tr>
               ))}
             </tbody>
